@@ -1,0 +1,64 @@
+# Commands
+
+An admin toolkit for testing and managing custom enchantments without fighting vanilla's
+item-compatibility rules via raw `/give` NBT. Root command: `/enchantia` (alias `/ench`).
+Every subcommand requires the **`enchantia.admin`** permission (op-only by default).
+
+## `/enchantia list`
+
+Prints every registered enchant: id, display name, and max level.
+
+```
+17 Enchantia enchantment(s):
+  vampiric_edge - Vampiric Edge (max level 3)
+  ignition - Ignition (max level 3)
+  ...
+```
+
+## `/enchantia info <enchant>`
+
+Full detail on one enchant — tab-completes against every registered id:
+
+- Rendered description (placeholders resolved at `max-level`, since there's no specific item)
+- Max level, weight, anvil cost
+- Permission and required-level gates, if set
+- Conflicts, if any
+- Whether it's `combinable`
+- Durability (charge count), if set
+- Every configured [acquisition path](Acquisition-Paths) — villager trade, drop, craft, loot,
+  fishing, piglin barter, mob equipment
+- Every effect rule, as `TRIGGER -> Action`
+
+## `/enchantia give <player> <enchant> [level]`
+
+Hands the target player a ready-to-use enchanted book — bypasses supported-item/table
+restrictions since it's placed directly via API, not the enchanting table. `level` defaults to
+`1` and is clamped to the enchant's `max-level` (with a message telling you so, if it clamped).
+If the player's inventory is full, the book drops at their feet instead of being lost.
+
+## `/enchantia reload`
+
+Re-reads both `enchantments.yml` and `acquisition.yml` without a restart, and re-registers every
+craft recipe.
+
+**Live immediately after reload:**
+- Effects (triggers, actions, all their fields)
+- Descriptions
+- `permission` / `required-level`
+- Every `acquisition.yml` path — villager trades, drops, crafting recipes, loot, fishing,
+  piglin bartering, mob equipment
+
+**Needs a full server restart:**
+- `display-name`
+- Cost fields (`weight`, `anvil-cost`, `min-cost-*`, `max-cost-*`)
+- `supported-items` / `supported-tag`
+- `conflicts-with`
+
+If you add a brand-new enchant id to `enchantments.yml` and reload, that id **won't work until a
+restart** — a new enchant can't be registered with Minecraft's own enchantment registry without
+one. The reload command tells you this explicitly if it detects new ids.
+
+## Next
+
+- [Quick Start](Quick-Start) — these commands in a five-minute walkthrough
+- [Acquisition Paths](Acquisition-Paths) — what `/enchantia info` is summarizing

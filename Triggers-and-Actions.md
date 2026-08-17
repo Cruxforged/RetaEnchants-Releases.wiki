@@ -1,0 +1,77 @@
+# Triggers & Actions
+
+Every effect rule in `enchantments.yml` pairs one **trigger** (when it fires) with one
+**action** (what it does), plus optional [consequences](Defining-Enchantments#per-effect-consequences)
+and any number of action-specific fields. Any numeric field listed below also accepts a
+[math formula](Math-Formulas) instead of a flat number.
+
+## Triggers
+
+| Trigger | Fires when |
+|---|---|
+| `ON_HIT` | A weapon (melee or thrown) lands on a living entity |
+| `ON_KILL` | That hit was fatal |
+| `ON_DAMAGED` | The wearer of an armor piece takes any damage |
+| `ON_SHOOT_BOW` | A bow or crossbow is fired |
+| `ON_BLOCK_BREAK` | A tool breaks a block |
+| `ON_CONSUME` | A food or drink item is eaten/drunk |
+| `ON_BLOCK_PLACE` | A block is placed |
+| `ON_FISH_CATCH` | A fishing rod reels in a catch |
+| `ON_DEATH` | The wearer/holder of the item dies (the item's own owner — not a kill) |
+| `ON_JUMP` | The wearer of a boot jumps |
+| `ON_SNEAK` | The holder starts sneaking |
+| `ON_SPRINT` | The holder starts sprinting |
+| `ON_BLOCK_WITH_SHIELD` | The holder blocks an attack with a shield |
+| `ON_FALL_DAMAGE` | The wearer of an armor piece takes fall damage specifically |
+| `ON_ITEM_PICKUP` | The holder picks up a dropped item |
+| `ON_LOW_HEALTH` | The wearer's health drops below `config.yml`'s `low-health-threshold` — re-checks on **every damage tick** spent below the threshold, so give it a `cooldown-ticks` unless you want it firing constantly |
+| `ON_TOTEM_USE` | The holder is saved from death by a Totem of Undying |
+| `ON_ELYTRA_GLIDE` | The wearer of a chestplate starts gliding with an elytra |
+
+## Actions
+
+An action attached to a trigger it isn't designed for still loads fine — it just usually no-ops
+at runtime (e.g. `THORNS` needs an attacker to reflect onto, so it does nothing on
+`ON_BLOCK_BREAK`) and the server logs a warning explaining why, so "why isn't this doing
+anything" becomes a log line instead of a mystery. The **Designed for** column below is that
+same advisory list.
+
+| Action | Fields | Designed for |
+|---|---|---|
+| `DAMAGE_BOOST` | `power` (default `1.0`, per-level) | `ON_HIT` |
+| `LIFESTEAL` | `power` (default `1.0`, per-level) | `ON_HIT`, `ON_KILL` |
+| `EXPLOSION` | `power` (default `1.0`, per-level) — hard-capped by `config.yml`'s `max-explosion-power` regardless of what this says | `ON_HIT`, `ON_KILL` |
+| `IGNITE` | `seconds-per-level` (default `1.0`, per-level) | `ON_HIT`, `ON_KILL` |
+| `APPLY_POTION` | `effect` (potion effect key, e.g. `poison`), `duration-ticks` (default `60`), `amplifier-per-level` (default `0`) | any |
+| `KNOCKBACK` | `power` (default `0.5`, per-level) | `ON_HIT`, `ON_BLOCK_WITH_SHIELD` |
+| `THORNS` | `percent-per-level` (default `10.0`) | `ON_DAMAGED`, `ON_BLOCK_WITH_SHIELD` |
+| `DAMAGE_REDUCTION` | `percent-per-level` (default `10.0`) | `ON_DAMAGED`, `ON_BLOCK_WITH_SHIELD`, `ON_FALL_DAMAGE` |
+| `EXP_BOOST` | `power` (default `1.0`, per-level) | `ON_KILL`, `ON_BLOCK_BREAK`, `ON_FISH_CATCH`, `ON_ITEM_PICKUP` |
+| `HEAL` | `power` (default `1.0`, per-level) | any |
+| `DURABILITY_REPAIR` | `amount-per-level` (default `1.0`, per-level) | any |
+| `MAGNET` | `radius` (default `4.0`, flat) | any |
+| `LIGHTNING` | — | `ON_HIT`, `ON_KILL` |
+| `KEEP_ON_DEATH` | — (see [Soulbound-style enchants](Defining-Enchantments#soulbound-style-survives-death-enchants)) | `ON_DEATH` only |
+| `FREEZE` | `seconds-per-level` (default `1.5`, per-level) | `ON_HIT`, `ON_KILL` |
+| `LAUNCH` | `power` (default `0.8`, per-level) — launches the **wielder** when there's no target (e.g. `ON_JUMP`) | `ON_HIT`, `ON_JUMP`, `ON_SNEAK` |
+| `POTION_CLOUD` | `effect`, `radius` (default `3.0`, flat), `duration-ticks` (default `100`), `amplifier-per-level` (default `0`) — an AoE lingering potion cloud | `ON_HIT`, `ON_KILL`, `ON_DAMAGED` |
+| `BLINK` | `distance` (default `6.0`, flat) — a short self-teleport forward | `ON_SNEAK`, `ON_DAMAGED` |
+| `CLEANSE` | — removes negative potion effects, self only | `ON_CONSUME`, `ON_TOTEM_USE`, `ON_LOW_HEALTH` |
+| `SATURATE` | `power` (default `2.0`, per-level) — food saturation | `ON_CONSUME`, `ON_KILL`, `ON_BLOCK_BREAK` |
+| `GROUND_SLAM` | `power` (default `2.0`, per-level), `radius` (default `4.0`, flat) — AoE knockback + damage around the wielder | `ON_JUMP`, `ON_KILL` |
+| `FIREWORK` | — cosmetic | `ON_KILL`, `ON_FISH_CATCH`, `ON_TOTEM_USE` |
+| `PLAY_SOUND` | `sound` (default `entity.experience_orb.pickup`), `volume` (default `1.0`, flat), `pitch` (default `1.0`, flat) — cosmetic | any |
+| `PARTICLE` | `particle` (default `CRIT`), `count` (default `10.0`, flat), `spread` (plain double, default `0.3`), `speed` (plain double, default `0.05`) — cosmetic; fire several with different cooldowns/params for a custom animation | any |
+
+**"per-level" vs "flat"** — see [Math Formulas](Math-Formulas) for exactly what a bare number
+means for each: per-level fields scale linearly by default (`power: 0.5` means "0.5 × level"),
+flat fields stay exactly as written regardless of level, unless you supply a formula string that
+references `level` yourself.
+
+A config key an action doesn't recognize (e.g. `radius` on `EXP_BOOST`) is simply ignored — never
+a crash — but the server log points it out at startup so a typo doesn't go unnoticed silently.
+
+## Next
+
+- [Defining Enchantments](Defining-Enchantments) — how effects sit inside a full enchant definition
+- [Math Formulas](Math-Formulas) — the formula syntax referenced throughout this page

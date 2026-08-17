@@ -1,0 +1,190 @@
+# Defining Enchantments
+
+Every custom enchant lives under `enchantments:` in `enchantments.yml`, keyed by a unique id
+(lowercase, snake_case by convention — it becomes part of the enchantment's namespaced key).
+This file answers **what an enchant is**. *How a player gets one* lives in
+[`acquisition.yml`](Acquisition-Paths) instead, on purpose — identity and obtainability change
+for different reasons and on different schedules.
+
+```yaml
+enchantments:
+
+  vampiric_edge:
+    display-name: "Vampiric Edge"
+    description: "Steals life from every strike."
+    color: dark_red
+    max-level: 3
+    weight: 10
+    anvil-cost: 2
+    min-cost-base: 1
+    min-cost-per-level: 10
+    max-cost-base: 20
+    max-cost-per-level: 10
+    supported-tag: SWORDS
+    conflicts-with: [toxic_strike, plague_bloom]
+    effects:
+      - trigger: ON_HIT
+        action: LIFESTEAL
+        power: 0.5
+      - trigger: ON_HIT
+        action: DAMAGE_BOOST
+        power: 0.25
+```
+
+## Top-level fields
+
+| Field | Meaning |
+|---|---|
+| `display-name` | Shown in tooltips, `/enchantia list`/`info`, and chat messages |
+| `description` | An italic grey lore line applied when the item is enchanted or combined. Supports [placeholders](#description-placeholders) |
+| `color` | A [NamedTextColor](https://jd.advntr.dev/api/latest/net/kyori/adventure/text/format/NamedTextColor.html) name for the enchantment's display |
+| `max-level` | Highest level obtainable via table/anvil/`/enchantia give` (clamped) |
+| `weight` | Enchanting-table selection weight, vanilla scale (Sharpness is 10, Silk Touch is 1) |
+| `anvil-cost` | Vanilla "anvil cost" — how expensive combining this enchant is, vanilla scale |
+| `min-cost-base` / `min-cost-per-level` | Enchanting-table minimum XP-level cost curve |
+| `max-cost-base` / `max-cost-per-level` | Enchanting-table maximum XP-level cost curve |
+| `supported-tag` | A field name in Paper's `ItemTypeTagKeys` (e.g. `SWORDS`, `PICKAXES`, `CHEST_ARMOR`, `ENCHANTABLE_FISHING`, `ENCHANTABLE_DURABILITY`) — which items this enchant can go on |
+| `supported-items` | Exact `Material` list instead of a tag, e.g. `[DIAMOND_SWORD]` — use when there's no tag that fits (shields have no `ItemTypeTagKeys` entry, for example) |
+| `conflicts-with` | List of other enchant ids that can't coexist on the same item — enforced natively, so the table/anvil won't even offer or merge them together |
+| `permission` | Permission node required to *receive or apply* this enchant |
+| `required-level` | Player XP level required to receive/apply it |
+| `combinable` | `false` freezes this enchant's level: the anvil can still transfer it onto a fresh item, but can't raise a level it already has. Defaults to `true`. Use for something meant to stay at whatever level it was given (a boss drop, `/enchantia give`) forever after |
+| `durability` | The enchantment itself vanishes from the item once its effects have fired this many times **in total**, across every effect rule it has. Omit for unlimited uses (default) — see [Enchantment Durability](#enchantment-durability) below |
+| `effects` | List of effect rules — see [Effects](#effects) below |
+
+Only an `ENCHANTED_BOOK` item (never a plain `BOOK`) can carry any enchantment regardless of
+`supported-tag` — that's a hardcoded vanilla rule, not something you configure here. To test an
+enchant directly on a book:
+
+```
+/give @s enchanted_book[minecraft:stored_enchantments={levels:{"enchantia:vampiric_edge":2}}]
+```
+
+## Description placeholders
+
+`description` can reference the enchant's own config values instead of hardcoding them, so the
+two can never drift apart:
+
+| Placeholder | Renders as |
+|---|---|
+| `{level}` | The level actually on this item (or `max-level`, for `/enchantia info`, which has no specific item) |
+| `{max-level}` | `max-level` |
+| `{weight}` | `weight` |
+| `{anvil-cost}` | `anvil-cost` |
+| `{required-level}` | `required-level` |
+| `{durability}` | `durability`, or `∞` if it isn't set |
+| `{id}` | The enchant's id |
+| `{display-name}` | `display-name` |
+
+```yaml
+description: "Works its magic {durability} times before fading."
+```
+
+Using `{level}` means the rendered line differs level to level — handled automatically.
+Leveling up an enchant (or combining it at an anvil) replaces the old level's lore line with the
+new one, same as any other description change on reload.
+
+## Effects
+
+Each entry in `effects:` is one **trigger → action** rule:
+
+```yaml
+effects:
+  - trigger: ON_HIT
+    action: LIFESTEAL
+    power: 0.5
+```
+
+A single enchant can list any number of effects, on the same trigger or different ones — that's
+how the more elaborate example enchants (Stormcaller, Windwalker, Guardian Angel) combine several
+behaviors into one coherent identity instead of a single stat bump. See
+[Triggers & Actions](Triggers-and-Actions) for the full list of both, and every action's own
+config fields.
+
+### Per-effect consequences
+
+Optional fields that sit alongside `trigger`/`action` on any effect rule:
+
+| Field | Effect |
+|---|---|
+| `cooldown-ticks` | 20 ticks = 1 second. Stops a strong effect re-firing on every single hit — recommended for anything powerful (explosions, lightning) |
+| `durability-cost` | Damages the **item itself** each time this effect fires — makes a powerful effect cost something, e.g. an `EXPLOSION` that chips away at the sword that caused it |
+| `durability-set-percent` | Sets the item's remaining durability directly to this percent of max (e.g. `5.0` leaves it at 5%) instead of adding a relative cost. Wins outright over `durability-cost` if both are present on one rule |
+| `backfire-chance` | 0..1 chance the *same* action also lands on the wielder, not just the target — e.g. a poison enchant that risks poisoning its own bearer |
+
+Any numeric field on an effect (including these four) accepts a [math formula](Math-Formulas)
+instead of a flat number.
+
+An unknown trigger/action name, a config key an action doesn't use (e.g. `radius` on
+`EXP_BOOST`), or an action attached to a trigger it isn't designed for (e.g. `THORNS` on
+`ON_HIT` instead of `ON_DAMAGED`) is never a crash — the enchant still loads, and the server log
+just points out the mistake at startup.
+
+## Enchantment durability
+
+`durability: 10` gives an enchant a finite number of *charges*, separate from — and stackable
+with — the item's own physical durability (`durability-cost`/`durability-set-percent` above):
+
+```yaml
+executioner:
+  # ...
+  durability: 10 # explosive power isn't infinite - the enchant itself is gone after 10 kills
+  effects:
+    - trigger: ON_KILL
+      action: EXPLOSION
+      power: 1.5
+      cooldown-ticks: 40
+```
+
+Every time *any* of the enchant's effect rules fires, it spends one charge. An enchant with
+several effects on the same trigger burns through charges faster, since each one fires (and
+charges) independently — same as `cooldown-ticks`/`durability-cost` already do per rule. Once
+charges hit zero, the enchantment is removed from the item outright (and its lore line
+refreshed) — not just disabled.
+
+Charges are tracked **per item instance** in that item's own persistent data, so two items
+carrying the same enchant wear it down independently, and reload/level-ups/anvil transfers don't
+touch the count.
+
+## Upgrading & combining
+
+Level 1 + level 1 = level 2 (same as vanilla Sharpness/Protection/etc.) needs no config of its
+own — it's the anvil's own native merge behavior, and it already applies to every Enchantia
+enchant because these are real registered enchantments, not NBT hacks. What you control per
+enchant is the curve it upgrades along: `max-level` caps how far it can go, and
+`anvil-cost`/`min-cost-*`/`max-cost-*` set how many XP levels combining costs at each step.
+
+## Soulbound-style "survives death" enchants
+
+These aren't a special config flag — just an `ON_DEATH` effect using the `KEEP_ON_DEATH` action,
+like any other effect rule:
+
+```yaml
+soulbound:
+  display-name: "Soulbound"
+  description: "Bound to you — it won't be lost when you fall."
+  max-level: 3
+  supported-tag: ENCHANTABLE_DURABILITY
+  effects:
+    - trigger: ON_DEATH
+      action: KEEP_ON_DEATH
+      durability-set-percent: 5
+```
+
+That also means they get `durability-cost`/`cooldown-ticks`/etc. for free — a future
+"explodes on death" enchant would just be a different action on the same `ON_DEATH` trigger.
+
+## Bows and arrows
+
+An arrow doesn't normally carry a reference to the bow that fired it, so `ON_HIT` couldn't
+otherwise see a bow's enchantments once the arrow lands. Enchantia tracks this itself — it
+remembers the bow at `ON_SHOOT_BOW` and recalls it when the arrow hits — so `ON_HIT` works from
+a bow the same way it does from a melee weapon. Thrown tridents already carry their own item and
+just work. Hand-thrown items with no enchant slot of their own (snowballs, eggs, ender pearls)
+have nothing to attribute a hit to, so they're intentionally not handled.
+
+## Next
+
+- [Triggers & Actions](Triggers-and-Actions) — every trigger and action, with their own fields
+- [Math Formulas](Math-Formulas) — scale any numeric field by level
+- [Acquisition Paths](Acquisition-Paths) — make the enchant obtainable in-game
