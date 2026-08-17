@@ -1,6 +1,6 @@
 # Enchantia
 
-**A free-to-use, fully config-driven custom enchantments plugin for [Paper](https://papermc.io/) 1.21.11.**
+**A free-to-use, fully config-driven custom enchantments plugin for [Paper](https://papermc.io/) 1.21.x.**
 
 Every enchantment Enchantia creates is a **real entry in Minecraft's own enchantment registry** —
 not an NBT hack. That means an Enchantia enchant behaves like Sharpness or Protection everywhere
@@ -51,7 +51,7 @@ Everything is defined in two YAML files — no Java/Kotlin required to add new c
 
 ## Requirements
 
-- Paper (or a Paper fork) **1.21.11**
+- Paper (or a Paper fork) **1.21.x**
 - Java 21
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) — optional, auto-detected
 

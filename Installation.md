@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Server software | Paper (or a Paper fork) **1.21.11** |
+| Server software | Paper (or a Paper fork) **1.21.x** |
 | Java | 21 |
 | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | Optional — auto-detected if present, nothing to configure |
 
