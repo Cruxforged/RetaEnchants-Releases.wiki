@@ -55,7 +55,13 @@ enchantments:
 | `effects` | List of effect rules — see [Effects](#effects) below |
 
 Only an `ENCHANTED_BOOK` item (never a plain `BOOK`) can carry any enchantment regardless of
-`supported-tag` — that's a hardcoded vanilla rule, not something you configure here. To test an
+`supported-tag` — that's a hardcoded vanilla rule, not something you configure here.
+
+`supported-tag`/`supported-items` is enforced both at the enchanting table *and* the anvil.
+Vanilla's own anvil doesn't normally check this at all for a book being combined onto an item —
+it'll merge any enchantment onto any item type by default, book restrictions be damned — so
+Enchantia strips a mismatched enchantment back out of the anvil's preview result itself. An
+armor-only enchant's book genuinely can't be combined onto a sword or a fishing rod. To test an
 enchant directly on a book:
 
 ```
@@ -162,6 +168,31 @@ refreshed) — not just disabled.
 Charges are tracked **per item instance** in that item's own persistent data, so two items
 carrying the same enchant wear it down independently, and reload/level-ups/anvil transfers don't
 touch the count.
+
+Add an `ON_DURABILITY_BREAK` effect to react to the moment charges hit zero and the enchant
+disappears — a farewell message, a sound, a burst of particles:
+
+```yaml
+executioner:
+  # ...
+  durability: 10
+  effects:
+    - trigger: ON_KILL
+      action: EXPLOSION
+      power: 1.5
+    - trigger: ON_DURABILITY_BREAK
+      action: MESSAGE
+      text: "&7Executioner has run out of charges."
+    - trigger: ON_DURABILITY_BREAK
+      action: PARTICLE
+      particle: SMOKE
+      count: 20
+```
+
+`ON_DURABILITY_BREAK` fires once, for that one enchant only, at the exact moment it runs out —
+regardless of which of its own effect rules spent the final charge. Since the enchant is already
+gone from the item by then, it can't carry its own `cooldown-ticks`/`durability-cost`/
+`backfire-chance` — those don't apply here.
 
 ## Upgrading & combining
 

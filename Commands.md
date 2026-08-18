@@ -42,12 +42,14 @@ If the player's inventory is full, the book drops at their feet instead of being
 
 ## `/enchantia reload`
 
-Re-reads both `enchantments.yml` and `acquisition.yml` without a restart, and re-registers every
-craft recipe.
+Re-reads both `enchantments.yml` and `acquisition.yml` without a restart, re-registers every
+craft recipe, and re-renders lore on every already-enchanted item every online player is
+currently carrying (inventory, armor, offhand, ender chest) — so an edited `description` shows up
+immediately on items players already have, not just on freshly-enchanted ones.
 
 **Live immediately after reload:**
 - Effects (triggers, actions, all their fields)
-- Descriptions
+- Descriptions — including on items already in a player's hands, not just newly-enchanted ones
 - `permission` / `required-level`
 - Every `acquisition.yml` path — villager trades, drops, crafting recipes, loot, fishing,
   piglin bartering, mob equipment

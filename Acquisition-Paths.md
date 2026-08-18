@@ -132,7 +132,12 @@ buried-treasure chests, etc. — via every matching loot-table roll.
 ### fishing
 
 A chance for a fishing rod to reel in this book as a bonus **alongside** whatever was actually
-caught — dropped at the bobber, not swapped in for the vanilla fish/junk/treasure roll.
+caught — given straight to the player's inventory (dropped at their feet only on overflow), not
+swapped in for the vanilla fish/junk/treasure roll, and never dropped in the water itself where a
+small item could sink, drift under ice, or just go unnoticed.
+
+The roll happens on *every* successful catch regardless of what vanilla awarded — it doesn't need
+the player to have also gotten the rare vanilla treasure roll.
 
 | Field | Meaning | Default |
 |---|---|---|
@@ -140,6 +145,29 @@ caught — dropped at the bobber, not swapped in for the vanilla fish/junk/treas
 | `level` | Book level caught | `1` |
 | `biomes` | Biome names, checked against the bobber's own location. Vanilla biomes need no namespace (`RIVER` means `minecraft:river`); a custom biome added by a datapack needs its full namespaced key, e.g. `terralith:andesite_caves`. Omit/empty to match any biome at the top-level `chance`. Accepts **either** a plain list `[RIVER, SWAMP, terralith:andesite_caves]` (all listed biomes share the top-level `chance`) **or** a map of biome → chance for per-biome odds, e.g. `{RIVER: 0.05, SWAMP: 0.08, "terralith:andesite_caves": 0.1}` | any |
 | `additional-drops` | Optional list of bonus items, each rolled **independently** right after the book is awarded — a bonus catch on top of the bonus catch. Each entry: `item` (`Material` name, required), `amount` (default `1`), `chance` (0..1, default `1.0`) | none |
+
+Give the win some fanfare with an `ON_FISHING_ACQUIRE` effect on the enchant itself — any action
+works (`PARTICLE`, `PLAY_SOUND`, `MESSAGE`, a `FIREWORK`, whatever fits), same as any other
+trigger:
+
+```yaml
+lucky_catch:
+  # ...
+  effects:
+    - trigger: ON_FISHING_ACQUIRE
+      action: PARTICLE
+      particle: HAPPY_VILLAGER
+      count: 20
+    - trigger: ON_FISHING_ACQUIRE
+      action: PLAY_SOUND
+      sound: entity.player.levelup
+```
+
+Biome mismatches near coastlines are a common surprise here: Minecraft splits several ocean
+biomes into shallow/deep variants (`ocean` vs `deep_ocean`, `frozen_ocean` vs
+`deep_frozen_ocean`, etc.) — if `biomes` only lists the shallow one, fishing over deeper water
+silently won't match. Check the actual biome at the bobber (F3 debug screen) if a `biomes`-scoped
+fishing rule doesn't seem to be firing.
 
 ```yaml
 lucky_catch:
