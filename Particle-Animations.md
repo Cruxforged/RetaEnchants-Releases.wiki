@@ -34,19 +34,54 @@ happened to you" regardless of what triggered it.
 
 ## Animation types
 
-| Field | Meaning | Default |
-|---|---|---|
-| `type` | Which shape/motion to play. Currently only `ring` | `ring` |
-| `particle` | A [Particle](https://jd.papermc.io/paper/1.21/org/bukkit/Particle.html) enum name | `END_ROD` |
-| `radius` | How far out the shape reaches at its peak, in blocks | `2.0` |
-| `points` | How many particles make up the shape per frame | `30` |
-| `duration-ticks` | Total animation length, 20 ticks = 1 second | `40` |
+| Field | Meaning | Default | Used by |
+|---|---|---|---|
+| `type` | Which shape/motion to play: `ring`, `burst`, or `spiral` | `ring` | all |
+| `particle` | A [Particle](https://jd.papermc.io/paper/1.21/org/bukkit/Particle.html) enum name | `END_ROD` | all |
+| `radius` | How far out the shape reaches (`ring`/`burst`), or the fixed radius of the column (`spiral`), in blocks | `2.0` | all |
+| `points` | How many particles make up the shape per frame | `30` | all |
+| `duration-ticks` | Total animation length, 20 ticks = 1 second | `40` | all |
+| `height` | How high the column rises over the animation, in blocks | `2.0` | `spiral` only |
+| `rotations` | Full 360° turns completed over the animation's whole duration | `2.0` | `spiral` only |
 
 ### `ring`
 
 A ring of particles traced around the player, radius growing from `0` to `radius` and back down
 to `0` over `duration-ticks` — one continuous `sin` curve across the whole animation, so it grows
 then shrinks smoothly with no separate phases to configure. One frame is drawn every tick.
+
+### `burst`
+
+`points` particles fly outward from the player in every direction at once — spread evenly over a
+full sphere, not just flat on the ground — from `0` out to `radius`, easing out (fast at first,
+slowing near the end) for a punchy explosion feel. One-way only: unlike `ring`, it doesn't shrink
+back, it just ends once `duration-ticks` is up.
+
+```yaml
+burst:
+  type: burst
+  particle: FLAME
+  radius: 2.5
+  points: 40
+  duration-ticks: 20
+```
+
+### `spiral`
+
+A ring of particles at a fixed `radius` that rotates while rising from the ground up to `height`
+over `duration-ticks`, completing `rotations` full turns along the way — a twisting column
+climbing past the player.
+
+```yaml
+rising_spiral:
+  type: spiral
+  particle: WITCH
+  radius: 0.8
+  points: 12
+  height: 2.5
+  rotations: 3
+  duration-ticks: 40
+```
 
 An animation referencing an unknown `type` or an invalid `particle` is skipped entirely at
 startup with a warning, same as any other malformed value in this plugin. An enchant's
