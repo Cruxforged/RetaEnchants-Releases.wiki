@@ -50,7 +50,7 @@ All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permissi
 
 ## What ships out of the box
 
-18 example enchantments covering every mechanic Enchantia supports — read them directly in
+19 example enchantments covering every mechanic Enchantia supports — read them directly in
 `enchantments.yml` as a reference while you write your own. See
 [Example Enchantments](Example-Enchantments) for a guided tour, including highlights like
 **Vampiric Edge** (lifesteal), **Soulbound** (survives death, at a durability cost that shrinks

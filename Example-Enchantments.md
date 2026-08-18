@@ -1,6 +1,6 @@
 # Example Enchantments
 
-Enchantia ships with **18 example enchantments** covering every mechanic the plugin supports.
+Enchantia ships with **19 example enchantments** covering every mechanic the plugin supports.
 They're meant to be read directly in `enchantments.yml` as a working reference while you write
 your own — every one of them is a real, functional enchant, not a stub.
 
@@ -22,6 +22,7 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 | **Piercing Shot** | Bow | Extra arrow damage — `combinable: false`, so it stays fixed at whatever level it was given |
 | **Springheel** | Boots | A double-jump hop, plus reduced fall damage |
 | **Bulwark** | Shield | Reflects damage and knocks back attackers on a blocked hit |
+| **Prankster** | Sword | Nausea, a launch, a "denied" sound, and note particles on hit — a joke enchant, no bonus damage |
 
 ### Soulbound, in full
 
