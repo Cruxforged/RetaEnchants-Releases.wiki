@@ -44,9 +44,10 @@ work, the enchanting table is opt-in per enchant (off by default), and `acquisit
 seven more — villager trades, mob drops, shaped or shapeless crafting, chest loot, biome-aware
 fishing, piglin bartering, and mobs that spawn already wielding it.
 
-An enchant can also carry its own durability separate from the item's physical durability — a
-finite number of charges before the enchantment itself vanishes — and `/enchantia reload`
-re-reads both YAML files and re-registers crafting recipes without a restart.
+An enchant can also carry its own `charges` separate from the item's physical durability — a
+finite number of uses before the enchantment itself vanishes — and `/enchantia reload`
+re-reads both YAML files, re-registers crafting recipes, and refreshes lore on items players
+already have, all without a restart.
 
 ## Requirements
 

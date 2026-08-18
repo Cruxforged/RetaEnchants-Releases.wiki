@@ -14,7 +14,7 @@ Enchantia registers itself automatically — nothing to configure.
 
 ## Not related: description placeholders
 
-Don't confuse these with the `{level}`, `{durability}`, etc. placeholders usable **inside a
+Don't confuse these with the `{level}`, `{charges}`, etc. placeholders usable **inside a
 `description` field** in `enchantments.yml` — those are a separate, Enchantia-internal mechanism
 for keeping lore text in sync with config values, and have nothing to do with PlaceholderAPI or
 external plugins. See [Defining Enchantments](Defining-Enchantments#description-placeholders)

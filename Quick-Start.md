@@ -23,7 +23,7 @@ All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permissi
    /enchantia info vampiric_edge
    ```
    Shows its rendered description, max level/weight/anvil-cost, any permission or
-   required-level gate, conflicts, durability (if it has any), every configured acquisition
+   required-level gate, conflicts, charges (if it has any), every configured acquisition
    path, and its full effect list (trigger → action).
 
 3. **Get a book in hand:**

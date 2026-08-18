@@ -27,7 +27,7 @@ configured) and an **Effects** section, closed off with another divider.
 - Permission and required-level gates, if set
 - Conflicts, if any
 - Whether it's `combinable`
-- Durability (charge count), if set
+- Charges (how many uses before it disappears), if set
 - Every configured [acquisition path](Acquisition-Paths) — villager trade, drop, craft, loot,
   fishing, piglin barter, mob equipment. A `fishing` path's per-biome chances and
   `additional-drops` are broken out as their own lines, not just the flat top-level `chance`

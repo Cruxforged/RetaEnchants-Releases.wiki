@@ -12,7 +12,7 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 |---|---|---|
 | **Vampiric Edge** | Sword | Lifesteal + a damage boost on every hit |
 | **Ignition** | Sword | Sets targets ablaze on hit |
-| **Executioner** | Sword | A killing blow explodes — gated behind a permission and player level, and [durability-limited](Defining-Enchantments#enchantment-durability) to 10 kills before the enchant itself is spent |
+| **Executioner** | Sword | A killing blow explodes — gated behind a permission and player level, and [charge-limited](Defining-Enchantments#enchantment-charges) to 10 kills before the enchant itself is spent |
 | **Toxic Strike** | Sword | Poisons on hit, with a 15% [backfire chance](Defining-Enchantments#per-effect-consequences) of poisoning yourself too |
 | **Thorned Plating** | Chestplate | Reflects damage + reduces it, plus a cooldown-limited emergency heal at low health (`ON_LOW_HEALTH`) |
 | **Prospector** | Pickaxe | Bonus XP and a magnet radius on block break |

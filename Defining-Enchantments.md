@@ -51,7 +51,7 @@ enchantments:
 | `permission` | Permission node required to *receive or apply* this enchant |
 | `required-level` | Player XP level required to receive/apply it |
 | `combinable` | `false` freezes this enchant's level: the anvil can still transfer it onto a fresh item, but can't raise a level it already has. Defaults to `true`. Use for something meant to stay at whatever level it was given (a boss drop, `/enchantia give`) forever after |
-| `durability` | The enchantment itself vanishes from the item once its effects have fired this many times **in total**, across every effect rule it has. Omit for unlimited uses (default) — see [Enchantment Durability](#enchantment-durability) below |
+| `charges` | The enchantment itself vanishes from the item once its effects have fired this many times **in total**, across every effect rule it has. Omit for unlimited uses (default) — see [Enchantment Charges](#enchantment-charges) below. Not the item's own physical durability — that's a separate system, see `durability-cost`/`durability-set-percent` below. (Older configs may still say `durability` here — still works, but `charges` is the current name, chosen specifically to not be confused with the item's own durability) |
 | `effects` | List of effect rules — see [Effects](#effects) below |
 
 Only an `ENCHANTED_BOOK` item (never a plain `BOOK`) can carry any enchantment regardless of
@@ -80,12 +80,13 @@ two can never drift apart:
 | `{weight}` | `weight` |
 | `{anvil-cost}` | `anvil-cost` |
 | `{required-level}` | `required-level` |
-| `{durability}` | `durability`, or `∞` if it isn't set |
+| `{charges}` | `charges`, or `∞` if it isn't set |
+| `{charges-remaining}` | How many charges are left on *this specific item* (or `charges` itself for `/enchantia info`, which has no specific item) |
 | `{id}` | The enchant's id |
 | `{display-name}` | `display-name` |
 
 ```yaml
-description: "Works its magic {durability} times before fading."
+description: "Works its magic {charges} times before fading — {charges-remaining} left on this one."
 ```
 
 Using `{level}` means the rendered line differs level to level — handled automatically.
@@ -99,7 +100,7 @@ any other Bukkit plugin: `&0`-`&9`/`&a`-`&f` for colors, `&l` bold, `&o` italic,
 underline, `&m` strikethrough, `&k` obfuscated, `&r` to reset back to the default styling.
 
 ```yaml
-description: "&c&lBURNS &7on contact — {durability} charges left."
+description: "&c&lBURNS &7on contact — {charges-remaining} charges left."
 ```
 
 Text with no `&` codes renders exactly as before: italic dark gray. A `&` code only overrides
@@ -143,15 +144,17 @@ An unknown trigger/action name, a config key an action doesn't use (e.g. `radius
 `ON_HIT` instead of `ON_DAMAGED`) is never a crash — the enchant still loads, and the server log
 just points out the mistake at startup.
 
-## Enchantment durability
+## Enchantment charges
 
-`durability: 10` gives an enchant a finite number of *charges*, separate from — and stackable
-with — the item's own physical durability (`durability-cost`/`durability-set-percent` above):
+`charges: 10` gives an enchant a finite number of *charges*, separate from — and stackable
+with — the item's own physical durability (`durability-cost`/`durability-set-percent` above).
+This is intentionally a different word from "durability": it's the enchant's own use-count, not
+the item's — those two run down independently and can even coexist on the same enchant.
 
 ```yaml
 executioner:
   # ...
-  durability: 10 # explosive power isn't infinite - the enchant itself is gone after 10 kills
+  charges: 10 # explosive power isn't infinite - the enchant itself is gone after 10 kills
   effects:
     - trigger: ON_KILL
       action: EXPLOSION
@@ -169,30 +172,37 @@ Charges are tracked **per item instance** in that item's own persistent data, so
 carrying the same enchant wear it down independently, and reload/level-ups/anvil transfers don't
 touch the count.
 
-Add an `ON_DURABILITY_BREAK` effect to react to the moment charges hit zero and the enchant
+Add an `ON_CHARGES_BREAK` effect to react to the moment charges hit zero and the enchant
 disappears — a farewell message, a sound, a burst of particles:
 
 ```yaml
 executioner:
   # ...
-  durability: 10
+  charges: 10
   effects:
     - trigger: ON_KILL
       action: EXPLOSION
       power: 1.5
-    - trigger: ON_DURABILITY_BREAK
+    - trigger: ON_CHARGES_BREAK
       action: MESSAGE
       text: "&7Executioner has run out of charges."
-    - trigger: ON_DURABILITY_BREAK
+    - trigger: ON_CHARGES_BREAK
       action: PARTICLE
       particle: SMOKE
       count: 20
 ```
 
-`ON_DURABILITY_BREAK` fires once, for that one enchant only, at the exact moment it runs out —
+`ON_CHARGES_BREAK` fires once, for that one enchant only, at the exact moment it runs out —
 regardless of which of its own effect rules spent the final charge. Since the enchant is already
 gone from the item by then, it can't carry its own `cooldown-ticks`/`durability-cost`/
 `backfire-chance` — those don't apply here.
+
+`charges` was called `durability` before — easily confused with the item's own vanilla
+durability, which is a completely separate thing (`durability-cost`/`durability-set-percent`
+above). The old field name, and the old `{durability}`/`{durability-remaining}` placeholders and
+`ON_DURABILITY_BREAK` trigger name, all still work exactly as before — nothing breaks — but
+`charges`/`{charges}`/`{charges-remaining}`/`ON_CHARGES_BREAK` are the current names going
+forward.
 
 ## Upgrading & combining
 
