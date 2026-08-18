@@ -21,7 +21,7 @@ Kotlin at all:
 - [Installation](Installation) — drop in the jar, pick your requirements
 - [Quick Start](Quick-Start) — commands to try in the first five minutes
 - [Defining Enchantments](Defining-Enchantments) — the full `enchantments.yml` field reference
-- [Triggers & Actions](Triggers-and-Actions) — the 27 triggers and 34 actions that power every effect
+- [Triggers & Actions](Triggers-and-Actions) — the 27 triggers and 35 actions that power every effect
 - [Particle Animations](Particle-Animations) — reusable multi-tick particle shapes, defined once and referenced by id
 - [Math Formulas](Math-Formulas) — scale any numeric field with a formula instead of a flat number
 - [Acquisition Paths](Acquisition-Paths) — the ten ways a player can get an enchant onto an item
@@ -35,7 +35,7 @@ New content is a YAML block, not a code change — no recompiling or forking the
 enchant. Because these are real registered enchantments, the enchanting table's odds, anvil
 math, and grindstone removal all come from vanilla for free instead of being reimplemented.
 
-Effects come from 27 triggers and 34 actions, and an enchant can combine several of them across
+Effects come from 27 triggers and 35 actions, and an enchant can combine several of them across
 different triggers — several of the bundled examples do this to build a coherent identity rather
 than a single stat bump. Effects can also carry consequences (`cooldown-ticks`, `durability-cost`
 or `durability-set-percent`, `backfire-chance`), and any numeric field, including those, can be a

@@ -68,6 +68,7 @@ same advisory list.
 | `PLAY_SOUND` | `sound` (default `entity.experience_orb.pickup`), `volume` (default `1.0`, flat), `pitch` (default `1.0`, flat) — cosmetic | any |
 | `PARTICLE` | `particle` (default `CRIT`), `count` (default `10.0`, flat), `spread` (plain double, default `0.3`), `speed` (plain double, default `0.05`) — cosmetic; fire several with different cooldowns/params for a custom animation | any |
 | `PARTICLE_ANIMATION` | `animation` — id of a shape defined in [`particles.yml`](Particle-Animations): a `ring` that grows then shrinks, a `burst` exploding outward in every direction, or a rotating rising `spiral`. Always centered on the player. See [Particle Animations](Particle-Animations) for the full field reference | any |
+| `GRANT_ADVANCEMENT` | `advancement` — the namespaced key of a real Minecraft advancement, e.g. one added by your own datapack (`mypack:got_seal_of_hafguf`); `criterion` (optional) — award just that one criterion instead of the whole thing. Omit `criterion` to award *every* remaining criterion at once, completing the advancement outright. An unknown/malformed `advancement` key just no-ops — nothing crashes if the datapack hasn't loaded yet or the key's wrong | any |
 
 **"per-level" vs "flat"** — see [Math Formulas](Math-Formulas) for exactly what a bare number
 means for each: per-level fields scale linearly by default (`power: 0.5` means "0.5 × level"),
@@ -76,6 +77,48 @@ references `level` yourself.
 
 A config key an action doesn't recognize (e.g. `radius` on `EXP_BOOST`) is simply ignored — never
 a crash — but the server log points it out at startup so a typo doesn't go unnoticed silently.
+
+## Requiring an enchant in a datapack advancement
+
+`GRANT_ADVANCEMENT` is the bridge for gating your own datapack's advancements behind actually
+receiving one of Enchantia's custom books — nothing Enchantia-specific needed on the datapack
+side, just a normal advancement with a criterion that's never satisfied by anything in vanilla:
+
+```json
+// data/mypack/advancement/got_seal_of_hafguf.json
+{
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": { "text": "Sealed Fate" },
+    "description": { "text": "Obtain the Seal of Hafguf" },
+    "icon": { "id": "minecraft:totem_of_undying" }
+  }
+}
+```
+
+Then complete that criterion from the enchant's own effects, on whichever trigger actually means
+"the player just got this" — `ON_FISHING_ACQUIRE` for a fishing-only enchant, for example:
+
+```yaml
+seal_of_hafguf:
+  # ...
+  effects:
+    - trigger: ON_FISHING_ACQUIRE
+      action: GRANT_ADVANCEMENT
+      advancement: mypack:got_seal_of_hafguf
+      criterion: got_it
+```
+
+`criterion` here matches the criteria key from the advancement JSON (`got_it` above) — leave it
+off entirely and Enchantia awards every remaining criterion at once instead, which is simpler for
+a single-criterion advancement like this one. If the enchant is also obtainable other ways
+(`/enchantia give`, an anvil transfer, a villager trade, a mob drop...) and you want *any* of
+those to count too, there's no single "received this enchant, however it happened" trigger yet —
+attach the same `GRANT_ADVANCEMENT` effect to each acquisition-specific trigger you care about.
 
 ## Next
 
