@@ -17,7 +17,10 @@ Prints every registered enchant: id, display name, and max level.
 
 ## `/enchantia info <enchant>`
 
-Full detail on one enchant — tab-completes against every registered id:
+Full detail on one enchant — tab-completes against every registered id. Laid out as a card: a
+divider, the enchant's name in its own `color` with the id beside it, the rendered description,
+then bullet-point stats, then an **Acquisition** section (only shown if at least one path is
+configured) and an **Effects** section, closed off with another divider.
 
 - Rendered description (placeholders resolved at `max-level`, since there's no specific item)
 - Max level, weight, anvil cost
@@ -27,7 +30,7 @@ Full detail on one enchant — tab-completes against every registered id:
 - Durability (charge count), if set
 - Every configured [acquisition path](Acquisition-Paths) — villager trade, drop, craft, loot,
   fishing, piglin barter, mob equipment
-- Every effect rule, as `TRIGGER -> Action`
+- Every effect rule, as `TRIGGER → Action`
 
 ## `/enchantia give <player> <enchant> [level]`
 
