@@ -42,9 +42,11 @@ All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permissi
    immediately. `display-name`, costs, `supported-items`/`supported-tag`, and `conflicts-with`
    need a full restart — Enchantia will tell you which, if you touched one.
 
-5. **Try the enchanting table.** Every Enchantia enchant is a real registered enchantment, so it
-   shows up in the enchanting table, anvil, and grindstone using its own `weight` and
-   `anvil-cost`/`min-cost-*`/`max-cost-*` — no extra step needed.
+5. **Try the enchanting table.** The bundled example enchants all have `enchanting-table: true`
+   set, so they show up at the table, anvil, and grindstone using their own `weight` and
+   `anvil-cost`/`min-cost-*`/`max-cost-*` — no extra step needed for these. A custom enchant you
+   write yourself starts opted **out** of the table until you add that field — see
+   [Acquisition Paths](Acquisition-Paths#enchanting-table--opt-in).
 
 ## What ships out of the box
 

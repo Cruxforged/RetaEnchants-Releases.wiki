@@ -15,6 +15,7 @@ enchantments:
     color: dark_red
     max-level: 3
     weight: 10
+    enchanting-table: true
     anvil-cost: 2
     min-cost-base: 1
     min-cost-per-level: 10
@@ -39,7 +40,8 @@ enchantments:
 | `description` | An italic grey lore line applied when the item is enchanted or combined. Supports [placeholders](#description-placeholders) |
 | `color` | A [NamedTextColor](https://jd.advntr.dev/api/latest/net/kyori/adventure/text/format/NamedTextColor.html) name for the enchantment's display |
 | `max-level` | Highest level obtainable via table/anvil/`/enchantia give` (clamped) |
-| `weight` | Enchanting-table selection weight, vanilla scale (Sharpness is 10, Silk Touch is 1) |
+| `weight` | Enchanting-table selection weight, vanilla scale (Sharpness is 10, Silk Touch is 1) — only matters once `enchanting-table` (below) is `true` |
+| `enchanting-table` | `true` opts this enchant into the enchanting table, offered using `weight` and the cost fields here. Defaults to `false` — off unless you turn it on. Doesn't affect the anvil, which always accepts transferring a book you already have regardless. See [Acquisition Paths](Acquisition-Paths#enchanting-table--opt-in) |
 | `anvil-cost` | Vanilla "anvil cost" — how expensive combining this enchant is, vanilla scale |
 | `min-cost-base` / `min-cost-per-level` | Enchanting-table minimum XP-level cost curve |
 | `max-cost-base` / `max-cost-per-level` | Enchanting-table maximum XP-level cost curve |
@@ -108,7 +110,7 @@ Optional fields that sit alongside `trigger`/`action` on any effect rule:
 | Field | Effect |
 |---|---|
 | `cooldown-ticks` | 20 ticks = 1 second. Stops a strong effect re-firing on every single hit — recommended for anything powerful (explosions, lightning) |
-| `durability-cost` | Damages the **item itself** each time this effect fires — makes a powerful effect cost something, e.g. an `EXPLOSION` that chips away at the sword that caused it |
+| `durability-cost` | Damages the **item itself** each time this effect fires — makes a powerful effect cost something, e.g. an `EXPLOSION` that chips away at the sword that caused it. For damaging an item as a *standalone* effect on its own trigger, rather than a side effect riding along with another action, use the [`DURABILITY_DAMAGE` action](Triggers-and-Actions#actions) instead |
 | `durability-set-percent` | Sets the item's remaining durability directly to this percent of max (e.g. `5.0` leaves it at 5%) instead of adding a relative cost. Wins outright over `durability-cost` if both are present on one rule |
 | `backfire-chance` | 0..1 chance the *same* action also lands on the wielder, not just the target — e.g. a poison enchant that risks poisoning its own bearer |
 

@@ -21,7 +21,7 @@ Everything is defined in two YAML files — no Java/Kotlin required to add new c
 - 🚀 **[Installation](Installation)** — drop in the jar, pick your requirements
 - ⚡ **[Quick Start](Quick-Start)** — commands to try in the first five minutes
 - 🧩 **[Defining Enchantments](Defining-Enchantments)** — the full `enchantments.yml` field reference
-- 🎯 **[Triggers & Actions](Triggers-and-Actions)** — the 18 triggers × 24 actions that power every effect
+- 🎯 **[Triggers & Actions](Triggers-and-Actions)** — the 18 triggers × 25 actions that power every effect
 - 🧮 **[Math Formulas](Math-Formulas)** — scale any numeric field with a formula instead of a flat number
 - 🗺️ **[Acquisition Paths](Acquisition-Paths)** — the ten ways a player can get an enchant onto an item
 - ⌨️ **[Commands](Commands)** — the `/enchantia` admin toolkit
@@ -35,15 +35,17 @@ Everything is defined in two YAML files — no Java/Kotlin required to add new c
 - **Config-only content.** New enchant = new YAML block. No recompiling, no plugin forking.
 - **Real enchantments.** Enchanting table odds, anvil math, grindstone removal, item-compatibility
   checks — all vanilla, all free.
-- **18 triggers, 24 actions, unlimited combinations.** Stack several effects from different
+- **18 triggers, 25 actions, unlimited combinations.** Stack several effects from different
   triggers onto one enchant to build an actual *identity*, not just a single stat bump.
 - **Consequences, not just power.** `cooldown-ticks`, `durability-cost`,
   `durability-set-percent`, and `backfire-chance` attach to any effect so power always costs
-  something.
+  something — or damage an item directly as its own action via `DURABILITY_DAMAGE`.
 - **Formulas, not just flat numbers.** `"10 + level * 5"` or `"1 + level ^ 2"` — any numeric
   field can scale however you want.
-- **Ten acquisition paths.** Enchanting table, anvil, `/enchantia give`, villager trades, mob
-  drops, crafting, chest loot, fishing, piglin bartering, and mobs that spawn already wielding it.
+- **Ten acquisition paths, table opt-in.** Anvil, `/enchantia give`, villager trades, mob drops,
+  shaped or shapeless crafting, chest loot, biome-aware fishing, piglin bartering, and mobs that
+  spawn already wielding it — plus the enchanting table itself, off by default per enchant until
+  you turn it on.
 - **Enchantment durability.** Give an enchant a finite number of charges before it vanishes from
   the item entirely — independent of the item's own physical durability.
 - **Hot-reloadable.** `/enchantia reload` re-reads both YAML files and re-registers crafting

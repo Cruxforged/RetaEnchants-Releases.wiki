@@ -8,15 +8,33 @@ change for different reasons and on different schedules.
 
 | Path | Notes |
 |---|---|
-| **Enchanting table** | Free — vanilla's own selection algorithm already considers every Enchantia enchant using its `weight` and cost fields from `enchantments.yml` |
-| **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments |
+| **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments. Works regardless of whether the enchant is opted into the table below |
 | **`/enchantia give <player> <enchant> [level]`** | The admin toolkit — see [Commands](Commands) |
+
+## Enchanting table — opt-in
+
+Unlike the anvil and `/enchantia give`, the enchanting table is **off by default** for every
+enchant. Set `enchanting-table: true` on an enchant in `enchantments.yml` to make vanilla's own
+selection algorithm start considering it there, weighted by that enchant's `weight` and cost
+fields the same way it would for Sharpness or Protection:
+
+```yaml
+vampiric_edge:
+  # ...
+  weight: 10
+  enchanting-table: true
+```
+
+Every enchant in the bundled `enchantments.yml` sets this to `true` so the example pack stays
+playable out of the box — a custom enchant you write yourself starts opted **out**, reachable
+only through the anvil, `/enchantia give`, and whatever `acquisition.yml` paths you configure
+for it, until you explicitly turn the table on for it too.
 
 ## Configured per-enchant in `acquisition.yml`
 
 Seven independent, optional paths. An enchant can have any combination of them, or none at all
-(in which case it's only reachable via the three paths above). Entries are keyed by the same
-enchant id used in `enchantments.yml`:
+(in which case it's only reachable via the anvil, `/enchantia give`, and the table if opted in
+above). Entries are keyed by the same enchant id used in `enchantments.yml`:
 
 ```yaml
 acquisition:
@@ -66,12 +84,34 @@ A matching entity's death can drop an enchanted book.
 
 ### craft
 
-A shapeless crafting recipe that outputs the enchanted book directly, no RNG involved.
+A crafting recipe that outputs the enchanted book directly, no RNG involved — shapeless
+(default) or shaped.
 
-| Field | Meaning |
-|---|---|
-| `level` | Book level produced |
-| `ingredients` | Plain `Material` names, e.g. `[BOOK, LAPIS_LAZULI, GLOWSTONE_DUST]` |
+| Field | Meaning | Default |
+|---|---|---|
+| `level` | Book level produced | — |
+| `shaped` | `false` = shapeless (a flat ingredient list, any arrangement), `true` = shaped (a specific grid layout) | `false` |
+| `ingredients` | Shapeless only — plain `Material` names, e.g. `[BOOK, LAPIS_LAZULI, GLOWSTONE_DUST]` | — |
+| `shape` | Shaped only — 1-3 rows, e.g. `["III", "IBI", "III"]` for a 3x3 grid. Each row is 1-3 characters; a space means that grid cell is left empty | — |
+| `key` | Shaped only — maps each shape symbol to a `Material` name, e.g. `{I: IRON_INGOT, B: BOOK}` | — |
+
+```yaml
+prospector:
+  craft: # shapeless (default) - any arrangement of these three items
+    level: 1
+    ingredients: [BOOK, IRON_INGOT, IRON_INGOT, REDSTONE]
+
+executioner:
+  craft: # shaped - the exact 3x3 layout below, nothing else
+    level: 1
+    shaped: true
+    shape: ["NIN", "IBI", "NIN"]
+    key: { N: NETHERITE_SCRAP, I: IRON_INGOT, B: BOOK }
+```
+
+An invalid shape (inconsistent row lengths, more than 3 rows, a symbol missing from `key`) is
+never a crash — the recipe is skipped with a startup warning, same as any other malformed value
+in this plugin's config.
 
 Recipes are (re-)registered on startup and on `/enchantia reload` — reload unregisters and
 re-registers every craft recipe for you, even though vanilla recipes normally can't change after
@@ -97,6 +137,7 @@ caught — dropped at the bobber, not swapped in for the vanilla fish/junk/treas
 |---|---|---|
 | `chance` | 0..1, rolled independently on every successful catch | `0.02` |
 | `level` | Book level caught | `1` |
+| `biomes` | Vanilla biome names, e.g. `[RIVER, SWAMP]`, checked against the bobber's own location. Omit/empty to match any biome | any |
 
 ### piglin-barter
 

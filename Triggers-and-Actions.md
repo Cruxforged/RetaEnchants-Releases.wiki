@@ -49,6 +49,7 @@ same advisory list.
 | `EXP_BOOST` | `power` (default `1.0`, per-level) | `ON_KILL`, `ON_BLOCK_BREAK`, `ON_FISH_CATCH`, `ON_ITEM_PICKUP` |
 | `HEAL` | `power` (default `1.0`, per-level) | any |
 | `DURABILITY_REPAIR` | `amount-per-level` (default `1.0`, per-level) | any |
+| `DURABILITY_DAMAGE` | `amount-per-level` (default `1.0`, per-level), `set-percent` (optional, flat — wins outright over `amount-per-level` if present) — damages the item itself as its own action, the same two modes as the [`durability-cost`/`durability-set-percent` consequences](Defining-Enchantments#per-effect-consequences) offer, just usable on its own trigger instead of only riding along with another action | any |
 | `MAGNET` | `radius` (default `4.0`, flat) | any |
 | `LIGHTNING` | — | `ON_HIT`, `ON_KILL` |
 | `KEEP_ON_DEATH` | — (see [Soulbound-style enchants](Defining-Enchantments#soulbound-style-survives-death-enchants)) | `ON_DEATH` only |
