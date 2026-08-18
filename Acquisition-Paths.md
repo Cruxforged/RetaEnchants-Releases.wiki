@@ -132,9 +132,10 @@ buried-treasure chests, etc. — via every matching loot-table roll.
 ### fishing
 
 A chance for a fishing rod to reel in this book as a bonus **alongside** whatever was actually
-caught — given straight to the player's inventory (dropped at their feet only on overflow), not
-swapped in for the vanilla fish/junk/treasure roll, and never dropped in the water itself where a
-small item could sink, drift under ice, or just go unnoticed.
+caught — not swapped in for the vanilla fish/junk/treasure roll. It's tossed from the bobber
+with the exact same velocity vanilla itself throws a caught fish at the player with, landing
+right at their feet — not dropped with zero motion, where a small item could sit in the water
+and sink, drift under ice, or go unnoticed.
 
 The roll happens on *every* successful catch regardless of what vanilla awarded — it doesn't need
 the player to have also gotten the rare vanilla treasure roll.
