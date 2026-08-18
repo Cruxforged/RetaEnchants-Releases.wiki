@@ -26,6 +26,7 @@ and any number of action-specific fields. Any numeric field listed below also ac
 | `ON_ITEM_PICKUP` | The holder picks up a dropped item |
 | `ON_LOW_HEALTH` | The wearer's health drops below `config.yml`'s `low-health-threshold` — re-checks on **every damage tick** spent below the threshold, so give it a `cooldown-ticks` unless you want it firing constantly |
 | `ON_TOTEM_USE` | The holder is saved from death by a Totem of Undying |
+| `ON_REVIVE` | The holder respawns after dying — fires against whatever's equipped (main hand, off hand, armor) at that moment, so it mainly matters on a `keepInventory` server or once gear makes its way back to the player |
 | `ON_ELYTRA_GLIDE` | The wearer of a chestplate starts gliding with an elytra |
 
 ## Actions
@@ -57,10 +58,10 @@ same advisory list.
 | `LAUNCH` | `power` (default `0.8`, per-level) — launches the **wielder** when there's no target (e.g. `ON_JUMP`) | `ON_HIT`, `ON_JUMP`, `ON_SNEAK` |
 | `POTION_CLOUD` | `effect`, `radius` (default `3.0`, flat), `duration-ticks` (default `100`), `amplifier-per-level` (default `0`) — an AoE lingering potion cloud | `ON_HIT`, `ON_KILL`, `ON_DAMAGED` |
 | `BLINK` | `distance` (default `6.0`, flat) — a short self-teleport forward | `ON_SNEAK`, `ON_DAMAGED` |
-| `CLEANSE` | — removes negative potion effects, self only | `ON_CONSUME`, `ON_TOTEM_USE`, `ON_LOW_HEALTH` |
+| `CLEANSE` | — removes negative potion effects, self only | `ON_CONSUME`, `ON_TOTEM_USE`, `ON_LOW_HEALTH`, `ON_REVIVE` |
 | `SATURATE` | `power` (default `2.0`, per-level) — food saturation | `ON_CONSUME`, `ON_KILL`, `ON_BLOCK_BREAK` |
 | `GROUND_SLAM` | `power` (default `2.0`, per-level), `radius` (default `4.0`, flat) — AoE knockback + damage around the wielder | `ON_JUMP`, `ON_KILL` |
-| `FIREWORK` | — cosmetic | `ON_KILL`, `ON_FISH_CATCH`, `ON_TOTEM_USE` |
+| `FIREWORK` | — cosmetic | `ON_KILL`, `ON_FISH_CATCH`, `ON_TOTEM_USE`, `ON_REVIVE` |
 | `PLAY_SOUND` | `sound` (default `entity.experience_orb.pickup`), `volume` (default `1.0`, flat), `pitch` (default `1.0`, flat) — cosmetic | any |
 | `PARTICLE` | `particle` (default `CRIT`), `count` (default `10.0`, flat), `spread` (plain double, default `0.3`), `speed` (plain double, default `0.05`) — cosmetic; fire several with different cooldowns/params for a custom animation | any |
 

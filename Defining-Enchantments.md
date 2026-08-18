@@ -86,6 +86,21 @@ Using `{level}` means the rendered line differs level to level — handled autom
 Leveling up an enchant (or combining it at an anvil) replaces the old level's lore line with the
 new one, same as any other description change on reload.
 
+## Description colors & styles
+
+`description` accepts standard `&`-prefixed legacy color and formatting codes, same syntax as
+any other Bukkit plugin: `&0`-`&9`/`&a`-`&f` for colors, `&l` bold, `&o` italic, `&n`
+underline, `&m` strikethrough, `&k` obfuscated, `&r` to reset back to the default styling.
+
+```yaml
+description: "&c&lBURNS &7on contact — {durability} charges left."
+```
+
+Text with no `&` codes renders exactly as before: italic dark gray. A `&` code only overrides
+the default for the text after it — `&c` makes the rest of the line red, `&r` (or the end of the
+string) hands it back to that dark-gray-italic default. This applies everywhere a description
+renders: item lore and `/enchantia info`.
+
 ## Effects
 
 Each entry in `effects:` is one **trigger → action** rule:

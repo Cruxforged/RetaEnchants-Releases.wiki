@@ -1,59 +1,56 @@
 # Enchantia
 
-**A free-to-use, fully config-driven custom enchantments plugin for [Paper](https://papermc.io/) 1.21.x.**
+A free-to-use, fully config-driven custom enchantments plugin for [Paper](https://papermc.io/) 1.21.x.
 
-Every enchantment Enchantia creates is a **real entry in Minecraft's own enchantment registry** —
+Every enchantment Enchantia creates is a real entry in Minecraft's own enchantment registry —
 not an NBT hack. That means an Enchantia enchant behaves like Sharpness or Protection everywhere
-that matters: the enchanting table, anvil combining/leveling, grindstone disenchanting, and
-vanilla item-compatibility rules all just work, with zero special-casing anywhere in the plugin.
+that matters: anvil combining/leveling, grindstone disenchanting, and vanilla
+item-compatibility rules all just work, with no special-casing anywhere in the plugin.
 
-Everything is defined in two YAML files — no Java/Kotlin required to add new content:
+Everything is defined in two YAML files, so adding new content doesn't require touching Java or
+Kotlin at all:
 
 | File | Answers |
 |---|---|
-| [`enchantments.yml`](Defining-Enchantments) | **What** an enchant *is* — its effects, costs, and rules |
-| [`acquisition.yml`](Acquisition-Paths) | **How** a player actually *gets* one |
-
----
+| [`enchantments.yml`](Defining-Enchantments) | What an enchant *is* — its effects, costs, and rules |
+| [`acquisition.yml`](Acquisition-Paths) | How a player actually *gets* one |
 
 ## Get started
 
-- 🚀 **[Installation](Installation)** — drop in the jar, pick your requirements
-- ⚡ **[Quick Start](Quick-Start)** — commands to try in the first five minutes
-- 🧩 **[Defining Enchantments](Defining-Enchantments)** — the full `enchantments.yml` field reference
-- 🎯 **[Triggers & Actions](Triggers-and-Actions)** — the 18 triggers × 25 actions that power every effect
-- 🧮 **[Math Formulas](Math-Formulas)** — scale any numeric field with a formula instead of a flat number
-- 🗺️ **[Acquisition Paths](Acquisition-Paths)** — the ten ways a player can get an enchant onto an item
-- ⌨️ **[Commands](Commands)** — the `/enchantia` admin toolkit
-- 🔌 **[PlaceholderAPI](PlaceholderAPI)** — the four placeholders Enchantia registers
-- 📚 **[Example Enchantments](Example-Enchantments)** — a tour of the 17 enchants that ship out of the box
+- [Installation](Installation) — drop in the jar, pick your requirements
+- [Quick Start](Quick-Start) — commands to try in the first five minutes
+- [Defining Enchantments](Defining-Enchantments) — the full `enchantments.yml` field reference
+- [Triggers & Actions](Triggers-and-Actions) — the 19 triggers and 25 actions that power every effect
+- [Math Formulas](Math-Formulas) — scale any numeric field with a formula instead of a flat number
+- [Acquisition Paths](Acquisition-Paths) — the ten ways a player can get an enchant onto an item
+- [Commands](Commands) — the `/enchantia` admin toolkit
+- [PlaceholderAPI](PlaceholderAPI) — the four placeholders Enchantia registers
+- [Example Enchantments](Example-Enchantments) — a tour of the 17 enchants that ship out of the box
 
----
+## What's here
 
-## Why Enchantia
+New content is a YAML block, not a code change — no recompiling or forking the plugin to add an
+enchant. Because these are real registered enchantments, the enchanting table's odds, anvil
+math, and grindstone removal all come from vanilla for free instead of being reimplemented.
 
-- **Config-only content.** New enchant = new YAML block. No recompiling, no plugin forking.
-- **Real enchantments.** Enchanting table odds, anvil math, grindstone removal, item-compatibility
-  checks — all vanilla, all free.
-- **18 triggers, 25 actions, unlimited combinations.** Stack several effects from different
-  triggers onto one enchant to build an actual *identity*, not just a single stat bump.
-- **Consequences, not just power.** `cooldown-ticks`, `durability-cost`,
-  `durability-set-percent`, and `backfire-chance` attach to any effect so power always costs
-  something — or damage an item directly as its own action via `DURABILITY_DAMAGE`.
-- **Formulas, not just flat numbers.** `"10 + level * 5"` or `"1 + level ^ 2"` — any numeric
-  field can scale however you want.
-- **Ten acquisition paths, table opt-in.** Anvil, `/enchantia give`, villager trades, mob drops,
-  shaped or shapeless crafting, chest loot, biome-aware fishing, piglin bartering, and mobs that
-  spawn already wielding it — plus the enchanting table itself, off by default per enchant until
-  you turn it on.
-- **Enchantment durability.** Give an enchant a finite number of charges before it vanishes from
-  the item entirely — independent of the item's own physical durability.
-- **Hot-reloadable.** `/enchantia reload` re-reads both YAML files and re-registers crafting
-  recipes without a restart.
+Effects come from 19 triggers and 25 actions, and an enchant can combine several of them across
+different triggers — several of the bundled examples do this to build a coherent identity rather
+than a single stat bump. Effects can also carry consequences (`cooldown-ticks`, `durability-cost`
+or `durability-set-percent`, `backfire-chance`), and any numeric field, including those, can be a
+math formula (`"10 + level * 5"`) instead of a flat number.
+
+Getting an enchant onto an item has ten independent paths: the anvil and `/enchantia give` always
+work, the enchanting table is opt-in per enchant (off by default), and `acquisition.yml` adds
+seven more — villager trades, mob drops, shaped or shapeless crafting, chest loot, biome-aware
+fishing, piglin bartering, and mobs that spawn already wielding it.
+
+An enchant can also carry its own durability separate from the item's physical durability — a
+finite number of charges before the enchantment itself vanishes — and `/enchantia reload`
+re-reads both YAML files and re-registers crafting recipes without a restart.
 
 ## Requirements
 
-- Paper (or a Paper fork) **1.21.x**
+- Paper (or a Paper fork) 1.21.x
 - Java 21
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) — optional, auto-detected
 
