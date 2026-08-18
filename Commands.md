@@ -29,7 +29,8 @@ configured) and an **Effects** section, closed off with another divider.
 - Whether it's `combinable`
 - Durability (charge count), if set
 - Every configured [acquisition path](Acquisition-Paths) — villager trade, drop, craft, loot,
-  fishing, piglin barter, mob equipment
+  fishing, piglin barter, mob equipment. A `fishing` path's per-biome chances and
+  `additional-drops` are broken out as their own lines, not just the flat top-level `chance`
 - Every effect rule, as `TRIGGER → Action`
 
 ## `/enchantia give <player> <enchant> [level]`
