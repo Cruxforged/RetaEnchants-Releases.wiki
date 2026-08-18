@@ -103,10 +103,12 @@ underline, `&m` strikethrough, `&k` obfuscated, `&r` to reset back to the defaul
 description: "&c&lBURNS &7on contact — {charges-remaining} charges left."
 ```
 
-Text with no `&` codes renders exactly as before: italic dark gray. A `&` code only overrides
-the default for the text after it — `&c` makes the rest of the line red, `&r` (or the end of the
-string) hands it back to that dark-gray-italic default. This applies everywhere a description
-renders: item lore and `/enchantia info`.
+Text with no `&` codes renders exactly as before: italic dark gray. The instant a line has *any*
+`&` code at all, italic is off by default for the whole line — legacy codes can turn italic on
+(`&o`) but have no way to turn it back off, so without this a color code alone (`&c`, `&r`, etc.)
+would otherwise always inherit italic from the default and there'd be no way to write a
+non-italic colored line. Add `&o` yourself if you actually want italic on styled text. This
+applies everywhere a description renders: item lore and `/enchantia info`.
 
 ## Effects
 

@@ -67,6 +67,7 @@ same advisory list.
 | `FIREWORK` | — cosmetic | `ON_KILL`, `ON_FISH_CATCH`, `ON_TOTEM_USE`, `ON_REVIVE`, `ON_FISHING_ACQUIRE`, `ON_CHARGES_BREAK` |
 | `PLAY_SOUND` | `sound` (default `entity.experience_orb.pickup`), `volume` (default `1.0`, flat), `pitch` (default `1.0`, flat) — cosmetic | any |
 | `PARTICLE` | `particle` (default `CRIT`), `count` (default `10.0`, flat), `spread` (plain double, default `0.3`), `speed` (plain double, default `0.05`) — cosmetic; fire several with different cooldowns/params for a custom animation | any |
+| `PARTICLE_ANIMATION` | `animation` — id of a shape defined in [`particles.yml`](Particle-Animations), e.g. a ring that grows then shrinks over several ticks. Always centered on the player. See [Particle Animations](Particle-Animations) for the full field reference | any |
 
 **"per-level" vs "flat"** — see [Math Formulas](Math-Formulas) for exactly what a bare number
 means for each: per-level fields scale linearly by default (`power: 0.5` means "0.5 × level"),
