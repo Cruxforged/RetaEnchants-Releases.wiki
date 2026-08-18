@@ -1,6 +1,6 @@
 # Example Enchantments
 
-Enchantia ships with **17 example enchantments** covering every mechanic the plugin supports.
+Enchantia ships with **18 example enchantments** covering every mechanic the plugin supports.
 They're meant to be read directly in `enchantments.yml` as a working reference while you write
 your own — every one of them is a real, functional enchant, not a stub.
 
@@ -17,6 +17,7 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 | **Thorned Plating** | Chestplate | Reflects damage + reduces it, plus a cooldown-limited emergency heal at low health (`ON_LOW_HEALTH`) |
 | **Prospector** | Pickaxe | Bonus XP and a magnet radius on block break |
 | **Lucky Catch** | Fishing rod | Bonus XP on every catch |
+| **Arcane Angler** | Fishing rod | Boosts the chance of catching a custom-enchant book on every cast (`FISHING_LUCK`) |
 | **Soulbound** | Any durable item | Survives death — see [Soulbound-style enchants](Defining-Enchantments#soulbound-style-survives-death-enchants) below |
 | **Piercing Shot** | Bow | Extra arrow damage — `combinable: false`, so it stays fixed at whatever level it was given |
 | **Springheel** | Boots | A double-jump hop, plus reduced fall damage |

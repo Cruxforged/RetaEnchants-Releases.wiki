@@ -25,7 +25,7 @@ Kotlin at all:
 - [Acquisition Paths](Acquisition-Paths) — the ten ways a player can get an enchant onto an item
 - [Commands](Commands) — the `/enchantia` admin toolkit
 - [PlaceholderAPI](PlaceholderAPI) — the four placeholders Enchantia registers
-- [Example Enchantments](Example-Enchantments) — a tour of the 17 enchants that ship out of the box
+- [Example Enchantments](Example-Enchantments) — a tour of the 18 enchants that ship out of the box
 
 ## What's here
 

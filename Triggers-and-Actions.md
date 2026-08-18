@@ -48,6 +48,7 @@ same advisory list.
 | `THORNS` | `percent-per-level` (default `10.0`) | `ON_DAMAGED`, `ON_BLOCK_WITH_SHIELD` |
 | `DAMAGE_REDUCTION` | `percent-per-level` (default `10.0`) | `ON_DAMAGED`, `ON_BLOCK_WITH_SHIELD`, `ON_FALL_DAMAGE` |
 | `EXP_BOOST` | `power` (default `1.0`, per-level) | `ON_KILL`, `ON_BLOCK_BREAK`, `ON_FISH_CATCH`, `ON_ITEM_PICKUP` |
+| `FISHING_LUCK` | `percent-per-level` (default `10.0`, per-level) — boosts the chance of catching any custom-enchant book (from every enchant's own `fishing` [acquisition rule](Acquisition-Paths#fishing)) by this percentage; multiple matching rules on the rod stack additively before being applied | `ON_FISH_CATCH` only |
 | `HEAL` | `power` (default `1.0`, per-level) | any |
 | `DURABILITY_REPAIR` | `amount-per-level` (default `1.0`, per-level) | any |
 | `DURABILITY_DAMAGE` | `amount-per-level` (default `1.0`, per-level), `set-percent` (optional, flat — wins outright over `amount-per-level` if present) — damages the item itself as its own action, the same two modes as the [`durability-cost`/`durability-set-percent` consequences](Defining-Enchantments#per-effect-consequences) offer, just usable on its own trigger instead of only riding along with another action | any |

@@ -138,7 +138,7 @@ caught — dropped at the bobber, not swapped in for the vanilla fish/junk/treas
 |---|---|---|
 | `chance` | 0..1, rolled independently on every successful catch. Also the fallback used for any `biomes` map entry that omits its own value | `0.02` |
 | `level` | Book level caught | `1` |
-| `biomes` | Vanilla biome names, checked against the bobber's own location. Omit/empty to match any biome at the top-level `chance`. Accepts **either** a plain list `[RIVER, SWAMP]` (all listed biomes share the top-level `chance`) **or** a map of biome → chance for per-biome odds, e.g. `{RIVER: 0.05, SWAMP: 0.08, OCEAN: 0.02}` | any |
+| `biomes` | Biome names, checked against the bobber's own location. Vanilla biomes need no namespace (`RIVER` means `minecraft:river`); a custom biome added by a datapack needs its full namespaced key, e.g. `terralith:andesite_caves`. Omit/empty to match any biome at the top-level `chance`. Accepts **either** a plain list `[RIVER, SWAMP, terralith:andesite_caves]` (all listed biomes share the top-level `chance`) **or** a map of biome → chance for per-biome odds, e.g. `{RIVER: 0.05, SWAMP: 0.08, "terralith:andesite_caves": 0.1}` | any |
 | `additional-drops` | Optional list of bonus items, each rolled **independently** right after the book is awarded — a bonus catch on top of the bonus catch. Each entry: `item` (`Material` name, required), `amount` (default `1`), `chance` (0..1, default `1.0`) | none |
 
 ```yaml
