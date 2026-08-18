@@ -89,6 +89,12 @@ two can never drift apart:
 description: "Works its magic {charges} times before fading — {charges-remaining} left on this one."
 ```
 
+**`{charges}` is a constant — it always renders the enchant's configured total and never changes.**
+If you want a number in the lore that actually counts down as the item gets used, you need
+`{charges-remaining}`, not `{charges}`. Writing `{charges}` where you meant `{charges-remaining}`
+is an easy mistake, and the item will look "stuck" at its starting value forever even though
+charges are being spent correctly behind the scenes.
+
 Using `{level}` means the rendered line differs level to level — handled automatically.
 Leveling up an enchant (or combining it at an anvil) replaces the old level's lore line with the
 new one, same as any other description change on reload.
