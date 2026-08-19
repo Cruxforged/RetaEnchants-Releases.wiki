@@ -33,7 +33,7 @@ for it, until you explicitly turn the table on for it too.
 
 ## Configured per-enchant in `acquisition.yml`
 
-Seven independent, optional paths. An enchant can have any combination of them, or none at all
+Eight independent, optional paths. An enchant can have any combination of them, or none at all
 (in which case it's only reachable via the anvil, `/enchantia give`, and the table if opted in
 above). Entries are keyed by the same enchant id used in `enchantments.yml`:
 
@@ -83,6 +83,29 @@ A matching entity's death can drop an enchanted book.
 | `chance` | 0..1, rolled independently on every matching death | `0.02` |
 | `level` | Book level dropped | `1` |
 | `entity-types` | e.g. `[ZOMBIE, SKELETON]` — omit/empty for any entity | any |
+
+### block-break
+
+A matching block break has a chance to drop an enchanted book, tossed naturally at the block's
+own location alongside whatever it normally drops.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `chance` | 0..1, rolled independently on every matching break | `0.01` |
+| `level` | Book level dropped | `1` |
+| `block-types` | e.g. `[IRON_ORE, DEEPSLATE_IRON_ORE]` — omit/empty for any block | any |
+
+```yaml
+prospector:
+  block-break:
+    chance: 0.015
+    level: 1
+    block-types: [IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, ANCIENT_DEBRIS]
+```
+
+Scope `block-types` to blocks that aren't trivially placed-and-broken for free (ores, not
+dirt/cobblestone) if you're worried about a player farming this by placing and re-breaking the
+same block — the plugin doesn't distinguish a player-placed block from a naturally-generated one.
 
 ### craft
 
@@ -219,8 +242,8 @@ used to mass-produce free equipment.
 
 ## Permission & required-level gating
 
-Every path with an **identifiable receiving player** — `villager-trade`, `drop`, `craft`,
-`fishing` — re-checks that player's `permission`/`required-level` gate from `enchantments.yml`
+Every path with an **identifiable receiving player** — `villager-trade`, `drop`, `block-break`,
+`craft`, `fishing` — re-checks that player's `permission`/`required-level` gate from `enchantments.yml`
 at the moment they'd actually receive the item. That's the same gate the enchanting table
 enforces, applied consistently, so it can't be routed around by configuring one of these paths
 instead of relying on the table alone.

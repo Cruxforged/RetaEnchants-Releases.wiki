@@ -117,7 +117,7 @@ of every path type:
 | Vampiric Edge | Villager trade (Librarian) |
 | Toxic Strike | Villager trade (Cleric — a different profession, to show it's configurable) |
 | Thorned Plating | Mob drop (Zombie, Skeleton) |
-| Prospector | Crafting recipe |
+| Prospector | Crafting recipe **and** a block-break bonus while mining ore |
 | Lucky Catch | Mob drop (Drowned) **and** fishing — two independent paths to the same book |
 | Piercing Shot | Mob equipment (Skeletons/Strays occasionally spawn already carrying it) |
 | Guardian Angel | Chest loot (Ancient City, End City Treasure — rare enough for the deepest structures) |
@@ -127,4 +127,4 @@ of every path type:
 
 - [Defining Enchantments](Defining-Enchantments) — write your own from scratch
 - [Triggers & Actions](Triggers-and-Actions) — the full action catalog these enchants draw from
-- [Acquisition Paths](Acquisition-Paths) — the seven acquisition types shown above, in full
+- [Acquisition Paths](Acquisition-Paths) — the eight acquisition types shown above, in full
