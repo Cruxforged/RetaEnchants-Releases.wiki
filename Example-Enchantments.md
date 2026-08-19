@@ -115,7 +115,7 @@ of every path type:
 
 | Enchant | Acquisition path(s) shown |
 |---|---|
-| Vampiric Edge | Villager trade (Librarian) |
+| Vampiric Edge | Villager trade (Librarian) **and** a block-break bonus while harvesting crops that applies directly to a carried sword, no book involved |
 | Toxic Strike | Villager trade (Cleric — a different profession, to show it's configurable) |
 | Thorned Plating | Mob drop (Zombie, Skeleton) |
 | Prospector | Crafting recipe **and** a block-break bonus while mining ore |

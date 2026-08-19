@@ -92,8 +92,10 @@ own location alongside whatever it normally drops.
 | Field | Meaning | Default |
 |---|---|---|
 | `chance` | 0..1, rolled independently on every matching break | `0.01` |
-| `level` | Book level dropped | `1` |
+| `level` | Book/enchant level granted | `1` |
 | `block-types` | e.g. `[IRON_ORE, DEEPSLATE_IRON_ORE]` — omit/empty for any block | any |
+| `tool-types` | e.g. `[IRON_PICKAXE, DIAMOND_PICKAXE]` — what must be in the player's main hand — omit/empty for any (or no) tool | any |
+| `apply-directly` | `true` skips the book — see below | `false` |
 
 ```yaml
 prospector:
@@ -101,11 +103,41 @@ prospector:
     chance: 0.015
     level: 1
     block-types: [IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, ANCIENT_DEBRIS]
+    tool-types: [WOODEN_PICKAXE, STONE_PICKAXE, IRON_PICKAXE, GOLDEN_PICKAXE, DIAMOND_PICKAXE, NETHERITE_PICKAXE]
 ```
 
 Scope `block-types` to blocks that aren't trivially placed-and-broken for free (ores, not
 dirt/cobblestone) if you're worried about a player farming this by placing and re-breaking the
 same block — the plugin doesn't distinguish a player-placed block from a naturally-generated one.
+
+Scope `tool-types` when the block break alone isn't a strong enough signal — e.g. mining ore
+bare-handed still fires `BlockBreakEvent`, so `prospector` above requires an actual pickaxe in
+hand for the roll to happen at all.
+
+#### apply-directly (skip the book)
+
+With `apply-directly: true`, a successful roll doesn't drop a book at all — it applies the
+enchant straight to the first item in the player's inventory (storage, armor, off-hand) that can
+actually take it, checked the same way the enchanting table/anvil would (`supported-tag`/
+`supported-items`, existing level, `conflicts-with`). If nothing in the inventory qualifies, it
+falls back to dropping the book as normal, so the roll is never wasted.
+
+This is how you make a *harvesting* action reward a *different* item — e.g. a sword-only enchant
+that occasionally lands on your sword while you're harvesting crops, without needing a hoe-only
+enchant at all:
+
+```yaml
+vampiric_edge:
+  block-break:
+    chance: 0.01
+    level: 1
+    block-types: [WHEAT, CARROTS, POTATOES, BEETROOTS]
+    apply-directly: true
+```
+
+Vampiric Edge only supports `SWORDS`, so the hoe doing the harvesting is skipped automatically —
+the enchant lands on a sword elsewhere in the player's inventory instead. The player gets a
+short chat message when this happens (`lang/*.yml` → `acquisition.applied-directly`).
 
 ### craft
 
