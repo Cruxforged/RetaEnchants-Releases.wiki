@@ -23,7 +23,7 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 | **Springheel** | Boots | A double-jump hop, plus reduced fall damage |
 | **Bulwark** | Shield | Reflects damage and knocks back attackers on a blocked hit |
 | **Prankster** | Sword | Nausea, a launch, a "denied" sound, and note particles on hit — a joke enchant, no bonus damage |
-| **Replenishing** | Hoe | Auto-replants whatever fully-grown crop it just broke (`ON_CROP_BREAK` + `REPLANT_CROP`) |
+| **Replenishing** | Hoe | Auto-replants whatever fully-grown crop it just broke, consuming a matching seed from the player's inventory (`ON_CROP_BREAK` + `REPLANT_CROP`) |
 | **Bountiful Harvest** | Hoe | Harvests and replants a 3x3 area of fully-grown crops around the one it broke (`HARVEST_AREA`) — conflicts with Replenishing, since it already replants the center block itself |
 
 ### Soulbound, in full
