@@ -72,6 +72,7 @@ same advisory list.
 | `GRANT_ADVANCEMENT` | `advancement` — the namespaced key of a real Minecraft advancement, e.g. one added by your own datapack (`mypack:got_seal_of_hafguf`); `criterion` (optional) — award just that one criterion instead of the whole thing. Omit `criterion` to award *every* remaining criterion at once, completing the advancement outright. An unknown/malformed `advancement` key just no-ops — nothing crashes if the datapack hasn't loaded yet or the key's wrong | any |
 | `REPLANT_CROP` | `cost-type` (default `item`) — `item` consumes `cost-amount` (default `1`, flat) of the matching seed from the player's inventory before replanting (wheat seeds, carrot, potato, beetroot seeds, or nether wart; creative-mode players are never charged); `exp` spends `cost-amount` player levels instead; `none` replants for free. `cost-item` (optional) overrides which item is consumed instead of the crop's own seed. If the player can't afford the cost, the crop just isn't replanted — the block break itself still happens normally | `ON_CROP_BREAK` only |
 | `HARVEST_AREA` | `radius` (default `1.0`, flat) — also harvests every other fully-grown crop in a `radius`-block square around the broken one (1 = 3x3), replanting all of them, including the one that triggered it; drops respect the tool (Fortune, etc.) same as a normal break | `ON_CROP_BREAK` only |
+| `APPLY_ENCHANT` | `enchant` — the id of another enchant defined in `enchantments.yml`; `level` (default `1`, flat) — the level to apply; `respect-conflicts` (default `true`) — no-op instead of applying if the item already carries an enchant that conflicts with the target one. Also no-ops if the target enchant's own `permission`/`required-level` gate isn't met, if the item type can't hold it, or if it's already at or above the target level. Lets an enchant grant *another* enchant onto the item it's on — e.g. an item that upgrades itself when used | `ON_INTERACT`, `ON_CONSUME`, `ON_HIT`, `ON_KILL` |
 
 **"per-level" vs "flat"** — see [Math Formulas](Math-Formulas) for exactly what a bare number
 means for each: per-level fields scale linearly by default (`power: 0.5` means "0.5 × level"),
@@ -84,7 +85,7 @@ a crash — but the server log points it out at startup so a typo doesn't go unn
 ## Requiring an enchant in a datapack advancement
 
 `GRANT_ADVANCEMENT` is the bridge for gating your own datapack's advancements behind actually
-receiving one of Enchantia's custom books — nothing Enchantia-specific needed on the datapack
+receiving one of RetaEnchants's custom books — nothing RetaEnchants-specific needed on the datapack
 side, just a normal advancement with a criterion that's never satisfied by anything in vanilla:
 
 ```json
@@ -117,9 +118,9 @@ seal_of_hafguf:
 ```
 
 `criterion` here matches the criteria key from the advancement JSON (`got_it` above) — leave it
-off entirely and Enchantia awards every remaining criterion at once instead, which is simpler for
+off entirely and RetaEnchants awards every remaining criterion at once instead, which is simpler for
 a single-criterion advancement like this one. If the enchant is also obtainable other ways
-(`/enchantia give`, an anvil transfer, a villager trade, a mob drop...) and you want *any* of
+(`/retaenchants give`, an anvil transfer, a villager trade, a mob drop...) and you want *any* of
 those to count too, there's no single "received this enchant, however it happened" trigger yet —
 attach the same `GRANT_ADVANCEMENT` effect to each acquisition-specific trigger you care about.
 

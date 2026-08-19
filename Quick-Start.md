@@ -1,26 +1,26 @@
 # Quick Start
 
-All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permission
+All `/retaenchants` commands (alias `/re`) require the `retaenchants.admin` permission
 (op-only by default).
 
 ```
-/enchantia list                          # every registered enchant
-/enchantia info vampiric_edge            # full details: effects, gates, acquisition paths
-/enchantia give <player> <enchant> [lvl] # hand someone a ready-to-use enchanted book
-/enchantia reload                        # re-read the yml files without a restart
+/retaenchants list                          # every registered enchant
+/retaenchants info vampiric_edge            # full details: effects, gates, acquisition paths
+/retaenchants give <player> <enchant> [lvl] # hand someone a ready-to-use enchanted book
+/retaenchants reload                        # re-read the yml files without a restart
 ```
 
 ## A five-minute tour
 
 1. **See what's loaded:**
    ```
-   /enchantia list
+   /retaenchants list
    ```
    Prints every enchant id, display name, and max level currently registered.
 
 2. **Inspect one:**
    ```
-   /enchantia info vampiric_edge
+   /retaenchants info vampiric_edge
    ```
    Shows its rendered description, max level/weight/anvil-cost, any permission or
    required-level gate, conflicts, charges (if it has any), every configured acquisition
@@ -28,19 +28,19 @@ All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permissi
 
 3. **Get a book in hand:**
    ```
-   /enchantia give <yourname> vampiric_edge 2
+   /retaenchants give <yourname> vampiric_edge 2
    ```
    Levels above `max-level` are clamped automatically, with a message telling you so.
 
 4. **Change something and reload:**
    Open `enchantments.yml`, tweak an effect's `power`, save, then run:
    ```
-   /enchantia reload
+   /retaenchants reload
    ```
    Effects, descriptions, permissions, required-level, and every `acquisition.yml` path
    (villager trades, drops, crafting, loot, fishing, piglin bartering, mob equipment) are live
    immediately. `display-name`, costs, `supported-items`/`supported-tag`, and `conflicts-with`
-   need a full restart — Enchantia will tell you which, if you touched one.
+   need a full restart — RetaEnchants will tell you which, if you touched one.
 
 5. **Try the enchanting table.** The bundled example enchants all have `enchanting-table: true`
    set, so they show up at the table, anvil, and grindstone using their own `weight` and
@@ -50,7 +50,7 @@ All `/enchantia` commands (alias `/ench`) require the `enchantia.admin` permissi
 
 ## What ships out of the box
 
-21 example enchantments covering every mechanic Enchantia supports — read them directly in
+21 example enchantments covering every mechanic RetaEnchants supports — read them directly in
 `enchantments.yml` as a reference while you write your own. See
 [Example Enchantments](Example-Enchantments) for a guided tour, including highlights like
 **Vampiric Edge** (lifesteal), **Soulbound** (survives death, at a durability cost that shrinks
@@ -60,4 +60,4 @@ Angel** (heal + cleanse + fireworks the moment a totem saves you).
 ## Next
 
 - [Defining Enchantments](Defining-Enchantments) — write your own enchant from scratch
-- [Acquisition Paths](Acquisition-Paths) — make it obtainable in-game beyond `/enchantia give`
+- [Acquisition Paths](Acquisition-Paths) — make it obtainable in-game beyond `/retaenchants give`

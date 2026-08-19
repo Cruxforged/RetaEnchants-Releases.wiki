@@ -1,21 +1,21 @@
 # Commands
 
 An admin toolkit for testing and managing custom enchantments without fighting vanilla's
-item-compatibility rules via raw `/give` NBT. Root command: `/enchantia` (alias `/ench`).
-Every subcommand requires the **`enchantia.admin`** permission (op-only by default).
+item-compatibility rules via raw `/give` NBT. Root command: `/retaenchants` (alias `/re`).
+Every subcommand requires the **`retaenchants.admin`** permission (op-only by default).
 
-## `/enchantia list`
+## `/retaenchants list`
 
 Prints every registered enchant: id, display name, and max level.
 
 ```
-17 Enchantia enchantment(s):
+17 RetaEnchants enchantment(s):
   vampiric_edge - Vampiric Edge (max level 3)
   ignition - Ignition (max level 3)
   ...
 ```
 
-## `/enchantia info <enchant>`
+## `/retaenchants info <enchant>`
 
 Full detail on one enchant — tab-completes against every registered id. Laid out as a card: a
 divider, the enchant's name in its own `color` with the id beside it, the rendered description,
@@ -33,14 +33,14 @@ configured) and an **Effects** section, closed off with another divider.
   `additional-drops` are broken out as their own lines, not just the flat top-level `chance`
 - Every effect rule, as `TRIGGER → Action`
 
-## `/enchantia give <player> <enchant> [level]`
+## `/retaenchants give <player> <enchant> [level]`
 
 Hands the target player a ready-to-use enchanted book — bypasses supported-item/table
 restrictions since it's placed directly via API, not the enchanting table. `level` defaults to
 `1` and is clamped to the enchant's `max-level` (with a message telling you so, if it clamped).
 If the player's inventory is full, the book drops at their feet instead of being lost.
 
-## `/enchantia reload`
+## `/retaenchants reload`
 
 Re-reads both `enchantments.yml` and `acquisition.yml` without a restart, re-registers every
 craft recipe, and re-renders lore on every already-enchanted item every online player is
@@ -67,4 +67,4 @@ one. The reload command tells you this explicitly if it detects new ids.
 ## Next
 
 - [Quick Start](Quick-Start) — these commands in a five-minute walkthrough
-- [Acquisition Paths](Acquisition-Paths) — what `/enchantia info` is summarizing
+- [Acquisition Paths](Acquisition-Paths) — what `/retaenchants info` is summarizing

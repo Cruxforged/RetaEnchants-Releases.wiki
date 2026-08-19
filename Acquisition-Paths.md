@@ -10,11 +10,11 @@ change for different reasons and on different schedules.
 |---|---|
 | **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments. Works regardless of whether the enchant is opted into the table below |
 | **Smithing table** | The same transfer/upgrade merge as the anvil, but free (no XP cost) — equipment in the base slot, book in the addition slot. See [Smithing table application](Defining-Enchantments#smithing-table-application). Disable with `smithing-table-apply: false` in `config.yml` |
-| **`/enchantia give <player> <enchant> [level]`** | The admin toolkit — see [Commands](Commands) |
+| **`/retaenchants give <player> <enchant> [level]`** | The admin toolkit — see [Commands](Commands) |
 
 ## Enchanting table — opt-in
 
-Unlike the anvil and `/enchantia give`, the enchanting table is **off by default** for every
+Unlike the anvil and `/retaenchants give`, the enchanting table is **off by default** for every
 enchant. Set `enchanting-table: true` on an enchant in `enchantments.yml` to make vanilla's own
 selection algorithm start considering it there, weighted by that enchant's `weight` and cost
 fields the same way it would for Sharpness or Protection:
@@ -28,13 +28,13 @@ vampiric_edge:
 
 Every enchant in the bundled `enchantments.yml` sets this to `true` so the example pack stays
 playable out of the box — a custom enchant you write yourself starts opted **out**, reachable
-only through the anvil, `/enchantia give`, and whatever `acquisition.yml` paths you configure
+only through the anvil, `/retaenchants give`, and whatever `acquisition.yml` paths you configure
 for it, until you explicitly turn the table on for it too.
 
 ## Configured per-enchant in `acquisition.yml`
 
 Eight independent, optional paths. An enchant can have any combination of them, or none at all
-(in which case it's only reachable via the anvil, `/enchantia give`, and the table if opted in
+(in which case it's only reachable via the anvil, `/retaenchants give`, and the table if opted in
 above). Entries are keyed by the same enchant id used in `enchantments.yml`:
 
 ```yaml
@@ -138,7 +138,7 @@ An invalid shape (inconsistent row lengths, more than 3 rows, a symbol missing f
 never a crash — the recipe is skipped with a startup warning, same as any other malformed value
 in this plugin's config.
 
-Recipes are (re-)registered on startup and on `/enchantia reload` — reload unregisters and
+Recipes are (re-)registered on startup and on `/retaenchants reload` — reload unregisters and
 re-registers every craft recipe for you, even though vanilla recipes normally can't change after
 registration.
 
@@ -254,11 +254,11 @@ gear by anyone), so they're intentionally left ungated — same as vanilla loot 
 
 ## Reloading
 
-`/enchantia reload` re-reads `acquisition.yml` the same as `enchantments.yml`. Every path above
+`/retaenchants reload` re-reads `acquisition.yml` the same as `enchantments.yml`. Every path above
 is live again immediately, including `craft` (which normally can't change after a recipe is
 registered — reload handles the unregister/re-register for you).
 
 ## Next
 
 - [Defining Enchantments](Defining-Enchantments) — the enchant identity these paths hand out
-- [Commands](Commands) — `/enchantia info` shows every configured acquisition path for an enchant
+- [Commands](Commands) — `/retaenchants info` shows every configured acquisition path for an enchant

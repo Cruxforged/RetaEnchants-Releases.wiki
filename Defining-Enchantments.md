@@ -36,10 +36,10 @@ enchantments:
 
 | Field | Meaning |
 |---|---|
-| `display-name` | Shown in tooltips, `/enchantia list`/`info`, and chat messages |
+| `display-name` | Shown in tooltips, `/retaenchants list`/`info`, and chat messages |
 | `description` | An italic grey lore line applied when the item is enchanted or combined. Supports [placeholders](#description-placeholders) |
 | `color` | A [NamedTextColor](https://jd.advntr.dev/api/latest/net/kyori/adventure/text/format/NamedTextColor.html) name for the enchantment's display |
-| `max-level` | Highest level obtainable via table/anvil/`/enchantia give` (clamped) |
+| `max-level` | Highest level obtainable via table/anvil/`/retaenchants give` (clamped) |
 | `weight` | Enchanting-table selection weight, vanilla scale (Sharpness is 10, Silk Touch is 1) — only matters once `enchanting-table` (below) is `true` |
 | `enchanting-table` | `true` opts this enchant into the enchanting table, offered using `weight` and the cost fields here. Defaults to `false` — off unless you turn it on. Doesn't affect the anvil, which always accepts transferring a book you already have regardless. See [Acquisition Paths](Acquisition-Paths#enchanting-table--opt-in) |
 | `anvil-cost` | Vanilla "anvil cost" — how expensive combining this enchant is, vanilla scale |
@@ -50,7 +50,7 @@ enchantments:
 | `conflicts-with` | List of other enchant ids that can't coexist on the same item — enforced natively, so the table/anvil won't even offer or merge them together |
 | `permission` | Permission node required to *receive or apply* this enchant |
 | `required-level` | Player XP level required to receive/apply it |
-| `combinable` | `false` freezes this enchant's level: the anvil can still transfer it onto a fresh item, but can't raise a level it already has. Defaults to `true`. Use for something meant to stay at whatever level it was given (a boss drop, `/enchantia give`) forever after |
+| `combinable` | `false` freezes this enchant's level: the anvil can still transfer it onto a fresh item, but can't raise a level it already has. Defaults to `true`. Use for something meant to stay at whatever level it was given (a boss drop, `/retaenchants give`) forever after |
 | `charges` | The enchantment itself vanishes from the item once its effects have fired this many times **in total**, across every effect rule it has. Omit for unlimited uses (default) — see [Enchantment Charges](#enchantment-charges) below. Not the item's own physical durability — that's a separate system, see `durability-cost`/`durability-set-percent` below. (Older configs may still say `durability` here — still works, but `charges` is the current name, chosen specifically to not be confused with the item's own durability) |
 | `effects` | List of effect rules — see [Effects](#effects) below |
 
@@ -60,12 +60,12 @@ Only an `ENCHANTED_BOOK` item (never a plain `BOOK`) can carry any enchantment r
 `supported-tag`/`supported-items` is enforced at the enchanting table, the anvil, *and* the
 smithing table (below). Vanilla's own anvil doesn't normally check this at all for a book being
 combined onto an item — it'll merge any enchantment onto any item type by default, book
-restrictions be damned — so Enchantia strips a mismatched enchantment back out of the anvil's
+restrictions be damned — so RetaEnchants strips a mismatched enchantment back out of the anvil's
 preview result itself. An armor-only enchant's book genuinely can't be combined onto a sword or a
 fishing rod. To test an enchant directly on a book:
 
 ```
-/give @s enchanted_book[minecraft:stored_enchantments={levels:{"enchantia:vampiric_edge":2}}]
+/give @s enchanted_book[minecraft:stored_enchantments={levels:{"retaenchants:vampiric_edge":2}}]
 ```
 
 ## Smithing table application
@@ -86,13 +86,13 @@ two can never drift apart:
 
 | Placeholder | Renders as |
 |---|---|
-| `{level}` | The level actually on this item (or `max-level`, for `/enchantia info`, which has no specific item) |
+| `{level}` | The level actually on this item (or `max-level`, for `/retaenchants info`, which has no specific item) |
 | `{max-level}` | `max-level` |
 | `{weight}` | `weight` |
 | `{anvil-cost}` | `anvil-cost` |
 | `{required-level}` | `required-level` |
 | `{charges}` | `charges`, or `∞` if it isn't set |
-| `{charges-remaining}` | How many charges are left on *this specific item* (or `charges` itself for `/enchantia info`, which has no specific item) |
+| `{charges-remaining}` | How many charges are left on *this specific item* (or `charges` itself for `/retaenchants info`, which has no specific item) |
 | `{id}` | The enchant's id |
 | `{display-name}` | `display-name` |
 
@@ -125,7 +125,7 @@ Text with no `&` codes renders exactly as before: italic dark gray. The instant 
 (`&o`) but have no way to turn it back off, so without this a color code alone (`&c`, `&r`, etc.)
 would otherwise always inherit italic from the default and there'd be no way to write a
 non-italic colored line. Add `&o` yourself if you actually want italic on styled text. This
-applies everywhere a description renders: item lore and `/enchantia info`.
+applies everywhere a description renders: item lore and `/retaenchants info`.
 
 ## Effects
 
@@ -226,7 +226,7 @@ forward.
 ## Upgrading & combining
 
 Level 1 + level 1 = level 2 (same as vanilla Sharpness/Protection/etc.) needs no config of its
-own — it's the anvil's own native merge behavior, and it already applies to every Enchantia
+own — it's the anvil's own native merge behavior, and it already applies to every RetaEnchants
 enchant because these are real registered enchantments, not NBT hacks. What you control per
 enchant is the curve it upgrades along: `max-level` caps how far it can go, and
 `anvil-cost`/`min-cost-*`/`max-cost-*` set how many XP levels combining costs at each step.
@@ -254,7 +254,7 @@ That also means they get `durability-cost`/`cooldown-ticks`/etc. for free — a 
 ## Bows and arrows
 
 An arrow doesn't normally carry a reference to the bow that fired it, so `ON_HIT` couldn't
-otherwise see a bow's enchantments once the arrow lands. Enchantia tracks this itself — it
+otherwise see a bow's enchantments once the arrow lands. RetaEnchants tracks this itself — it
 remembers the bow at `ON_SHOOT_BOW` and recalls it when the arrow hits — so `ON_HIT` works from
 a bow the same way it does from a melee weapon. Thrown tridents already carry their own item and
 just work. Hand-thrown items with no enchant slot of their own (snowballs, eggs, ender pearls)

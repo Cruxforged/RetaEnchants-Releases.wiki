@@ -1,4 +1,4 @@
-**[Enchantia](Home)**
+**[RetaEnchants](Home)**
 
 - [Home](Home)
 - [Installation](Installation)
