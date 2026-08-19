@@ -21,13 +21,13 @@ Kotlin at all:
 - [Installation](Installation) — drop in the jar, pick your requirements
 - [Quick Start](Quick-Start) — commands to try in the first five minutes
 - [Defining Enchantments](Defining-Enchantments) — the full `enchantments.yml` field reference
-- [Triggers & Actions](Triggers-and-Actions) — the 27 triggers and 35 actions that power every effect
+- [Triggers & Actions](Triggers-and-Actions) — the 28 triggers and 37 actions that power every effect
 - [Particle Animations](Particle-Animations) — reusable multi-tick particle shapes, defined once and referenced by id
 - [Math Formulas](Math-Formulas) — scale any numeric field with a formula instead of a flat number
-- [Acquisition Paths](Acquisition-Paths) — the ten ways a player can get an enchant onto an item
+- [Acquisition Paths](Acquisition-Paths) — the eleven ways a player can get an enchant onto an item
 - [Commands](Commands) — the `/enchantia` admin toolkit
 - [PlaceholderAPI](PlaceholderAPI) — the four placeholders Enchantia registers
-- [Example Enchantments](Example-Enchantments) — a tour of the 19 enchants that ship out of the box
+- [Example Enchantments](Example-Enchantments) — a tour of the 21 enchants that ship out of the box
 
 ## What's here
 
@@ -35,16 +35,17 @@ New content is a YAML block, not a code change — no recompiling or forking the
 enchant. Because these are real registered enchantments, the enchanting table's odds, anvil
 math, and grindstone removal all come from vanilla for free instead of being reimplemented.
 
-Effects come from 27 triggers and 35 actions, and an enchant can combine several of them across
+Effects come from 28 triggers and 37 actions, and an enchant can combine several of them across
 different triggers — several of the bundled examples do this to build a coherent identity rather
 than a single stat bump. Effects can also carry consequences (`cooldown-ticks`, `durability-cost`
 or `durability-set-percent`, `backfire-chance`), and any numeric field, including those, can be a
 math formula (`"10 + level * 5"`) instead of a flat number.
 
-Getting an enchant onto an item has ten independent paths: the anvil and `/enchantia give` always
-work, the enchanting table is opt-in per enchant (off by default), and `acquisition.yml` adds
-seven more — villager trades, mob drops, shaped or shapeless crafting, chest loot, biome-aware
-fishing, piglin bartering, and mobs that spawn already wielding it.
+Getting an enchant onto an item has eleven independent paths: the anvil, the smithing table (a
+free alternative to the anvil — see [Defining Enchantments](Defining-Enchantments#smithing-table-application))
+and `/enchantia give` always work, the enchanting table is opt-in per enchant (off by default),
+and `acquisition.yml` adds seven more — villager trades, mob drops, shaped or shapeless crafting,
+chest loot, biome-aware fishing, piglin bartering, and mobs that spawn already wielding it.
 
 An enchant can also carry its own `charges` separate from the item's physical durability — a
 finite number of uses before the enchantment itself vanishes — and `/enchantia reload`

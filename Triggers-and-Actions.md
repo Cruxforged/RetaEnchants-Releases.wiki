@@ -30,6 +30,7 @@ and any number of action-specific fields. Any numeric field listed below also ac
 | `ON_ELYTRA_GLIDE` | The wearer of a chestplate starts gliding with an elytra |
 | `ON_CHARGES_BREAK` | This enchant's own `charges` count just hit zero and it was removed from the item — see [Enchantment Charges](Defining-Enchantments#enchantment-charges). Can't carry `cooldown-ticks`/`durability-cost`/`backfire-chance` of its own, since the enchant is already gone by the time it fires. Was called `ON_DURABILITY_BREAK` before — the old name still works |
 | `ON_FISHING_ACQUIRE` | This specific enchant's book was just awarded to a player via its own `fishing` [acquisition rule](Acquisition-Paths#fishing) — not a rod's already-equipped enchant catching something, a brand new book being given out |
+| `ON_CROP_BREAK` | A tool breaks a **fully-grown** wheat/carrots/potatoes/beetroots/nether wart crop specifically (also fires `ON_BLOCK_BREAK` for the same break) — an immature crop broken early doesn't trigger this |
 
 ## Actions
 
@@ -69,6 +70,8 @@ same advisory list.
 | `PARTICLE` | `particle` (default `CRIT`), `count` (default `10.0`, flat), `spread` (plain double, default `0.3`), `speed` (plain double, default `0.05`) — cosmetic; fire several with different cooldowns/params for a custom animation | any |
 | `PARTICLE_ANIMATION` | `animation` — id of a shape defined in [`particles.yml`](Particle-Animations): a `ring` that grows then shrinks, a `burst` exploding outward in every direction, or a rotating rising `spiral`. Always centered on the player. See [Particle Animations](Particle-Animations) for the full field reference | any |
 | `GRANT_ADVANCEMENT` | `advancement` — the namespaced key of a real Minecraft advancement, e.g. one added by your own datapack (`mypack:got_seal_of_hafguf`); `criterion` (optional) — award just that one criterion instead of the whole thing. Omit `criterion` to award *every* remaining criterion at once, completing the advancement outright. An unknown/malformed `advancement` key just no-ops — nothing crashes if the datapack hasn't loaded yet or the key's wrong | any |
+| `REPLANT_CROP` | — replants the seed of the crop that was just broken, for free, one tick later | `ON_CROP_BREAK` only |
+| `HARVEST_AREA` | `radius` (default `1.0`, flat) — also harvests every other fully-grown crop in a `radius`-block square around the broken one (1 = 3x3), replanting all of them, including the one that triggered it; drops respect the tool (Fortune, etc.) same as a normal break | `ON_CROP_BREAK` only |
 
 **"per-level" vs "flat"** — see [Math Formulas](Math-Formulas) for exactly what a bare number
 means for each: per-level fields scale linearly by default (`power: 0.5` means "0.5 × level"),

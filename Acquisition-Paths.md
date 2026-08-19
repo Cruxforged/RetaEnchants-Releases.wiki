@@ -9,6 +9,7 @@ change for different reasons and on different schedules.
 | Path | Notes |
 |---|---|
 | **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments. Works regardless of whether the enchant is opted into the table below |
+| **Smithing table** | The same transfer/upgrade merge as the anvil, but free (no XP cost) — equipment in the base slot, book in the addition slot. See [Smithing table application](Defining-Enchantments#smithing-table-application). Disable with `smithing-table-apply: false` in `config.yml` |
 | **`/enchantia give <player> <enchant> [level]`** | The admin toolkit — see [Commands](Commands) |
 
 ## Enchanting table — opt-in

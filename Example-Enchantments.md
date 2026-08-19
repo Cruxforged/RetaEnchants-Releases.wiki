@@ -1,6 +1,6 @@
 # Example Enchantments
 
-Enchantia ships with **19 example enchantments** covering every mechanic the plugin supports.
+Enchantia ships with **21 example enchantments** covering every mechanic the plugin supports.
 They're meant to be read directly in `enchantments.yml` as a working reference while you write
 your own — every one of them is a real, functional enchant, not a stub.
 
@@ -23,6 +23,8 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 | **Springheel** | Boots | A double-jump hop, plus reduced fall damage |
 | **Bulwark** | Shield | Reflects damage and knocks back attackers on a blocked hit |
 | **Prankster** | Sword | Nausea, a launch, a "denied" sound, and note particles on hit — a joke enchant, no bonus damage |
+| **Replenishing** | Hoe | Auto-replants whatever fully-grown crop it just broke (`ON_CROP_BREAK` + `REPLANT_CROP`) |
+| **Bountiful Harvest** | Hoe | Harvests and replants a 3x3 area of fully-grown crops around the one it broke (`HARVEST_AREA`) — conflicts with Replenishing, since it already replants the center block itself |
 
 ### Soulbound, in full
 
@@ -51,6 +53,10 @@ from death isn't free.
 `conflicts-with` — a blade can't both feed on blood and drip poison, and can't carry two
 different poison-flavored identities at once. Native anvil/table exclusivity means the game
 won't even offer or merge them together.
+
+**Replenishing** and **Bountiful Harvest** conflict with each other too, for a simpler reason:
+Bountiful Harvest's area harvest already replants the block that triggered it, so stacking
+Replenishing on top would just be a redundant no-op rather than a real interaction.
 
 ## Multi-effect showcase enchants
 

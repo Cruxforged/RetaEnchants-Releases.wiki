@@ -57,16 +57,27 @@ enchantments:
 Only an `ENCHANTED_BOOK` item (never a plain `BOOK`) can carry any enchantment regardless of
 `supported-tag` — that's a hardcoded vanilla rule, not something you configure here.
 
-`supported-tag`/`supported-items` is enforced both at the enchanting table *and* the anvil.
-Vanilla's own anvil doesn't normally check this at all for a book being combined onto an item —
-it'll merge any enchantment onto any item type by default, book restrictions be damned — so
-Enchantia strips a mismatched enchantment back out of the anvil's preview result itself. An
-armor-only enchant's book genuinely can't be combined onto a sword or a fishing rod. To test an
-enchant directly on a book:
+`supported-tag`/`supported-items` is enforced at the enchanting table, the anvil, *and* the
+smithing table (below). Vanilla's own anvil doesn't normally check this at all for a book being
+combined onto an item — it'll merge any enchantment onto any item type by default, book
+restrictions be damned — so Enchantia strips a mismatched enchantment back out of the anvil's
+preview result itself. An armor-only enchant's book genuinely can't be combined onto a sword or a
+fishing rod. To test an enchant directly on a book:
 
 ```
 /give @s enchanted_book[minecraft:stored_enchantments={levels:{"enchantia:vampiric_edge":2}}]
 ```
+
+## Smithing table application
+
+The smithing table is a second, free way to apply an enchanted book — put the item in the
+equipment slot and the book in the addition slot (the template slot is ignored) and the result
+merges the book's stored enchant(s) onto the item, following the exact same rules as the anvil
+(`supported-tag`/`supported-items`, `conflicts-with`, `permission`/`required-level`, and
+`combinable` freezing the level once set) — the only difference is it costs no XP levels. It only
+activates when the addition slot actually holds a stored-enchant book, so it never interferes with
+vanilla's netherite-upgrade or armor-trim recipes. Disable it entirely with `smithing-table-apply:
+false` in `config.yml`.
 
 ## Description placeholders
 
