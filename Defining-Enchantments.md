@@ -16,6 +16,7 @@ enchantments:
     max-level: 3
     weight: 10
     enchanting-table: true
+    smithing-table-apply: true
     anvil-cost: 2
     min-cost-base: 1
     min-cost-per-level: 10
@@ -51,6 +52,7 @@ enchantments:
 | `permission` | Permission node required to *receive or apply* this enchant |
 | `required-level` | Player XP level required to receive/apply it |
 | `combinable` | `false` freezes this enchant's level: the anvil can still transfer it onto a fresh item, but can't raise a level it already has. Defaults to `true`. Use for something meant to stay at whatever level it was given (a boss drop, `/retaenchants give`) forever after |
+| `smithing-table-apply` | `true` opts this specific enchant into the [smithing table application](#smithing-table-application) path, on top of the anvil. Defaults to `false` — off unless you turn it on, same opt-in shape as `enchanting-table`. Only takes effect while the global `smithing-table-apply` toggle in `config.yml` also stays `true` |
 | `charges` | The enchantment itself vanishes from the item once its effects have fired this many times **in total**, across every effect rule it has. Omit for unlimited uses (default) — see [Enchantment Charges](#enchantment-charges) below. Not the item's own physical durability — that's a separate system, see `durability-cost`/`durability-set-percent` below. (Older configs may still say `durability` here — still works, but `charges` is the current name, chosen specifically to not be confused with the item's own durability) |
 | `effects` | List of effect rules — see [Effects](#effects) below |
 
@@ -70,14 +72,26 @@ fishing rod. To test an enchant directly on a book:
 
 ## Smithing table application
 
-The smithing table is a second, free way to apply an enchanted book — put the item in the
-equipment slot and the book in the addition slot (the template slot is ignored) and the result
-merges the book's stored enchant(s) onto the item, following the exact same rules as the anvil
-(`supported-tag`/`supported-items`, `conflicts-with`, `permission`/`required-level`, and
-`combinable` freezing the level once set) — the only difference is it costs no XP levels. It only
-activates when the addition slot actually holds a stored-enchant book, so it never interferes with
-vanilla's netherite-upgrade or armor-trim recipes. Disable it entirely with `smithing-table-apply:
-false` in `config.yml`.
+The smithing table is a second, XP-free way to apply an enchanted book — put the item in the
+equipment slot and the book in the addition slot and the result merges the book's stored
+enchant(s) onto the item, following the exact same rules as the anvil (`supported-tag`/
+`supported-items`, `conflicts-with`, `permission`/`required-level`, and `combinable` freezing the
+level once set). It only activates when the addition slot actually holds a stored-enchant book, so
+it never interferes with vanilla's netherite-upgrade or armor-trim recipes.
+
+Two things gate it, both off unless you opt in:
+
+- **Per enchant** — `smithing-table-apply: true` on that enchant in `enchantments.yml` (see the
+  [field table](#top-level-fields) above). Defaults to `false`; the anvil still accepts an
+  opted-out enchant normally, it just can't be applied at the smithing table.
+- **Globally** — `smithing-table-apply: true` in `config.yml` (defaults `true`, i.e. the feature
+  itself is on; set it `false` to kill the whole path regardless of any per-enchant opt-in).
+
+Unlike vanilla's own smithing recipes, the template slot isn't decorative here: set
+`smithing-table-cost-item` in `config.yml` (e.g. `EMERALD`) to require one there to activate the
+preview at all — exactly 1 gets consumed per application, the same way the item being enchanted
+and the book already are. Leave it blank for a template slot that's still ignored, making the
+whole operation free.
 
 ## Description placeholders
 

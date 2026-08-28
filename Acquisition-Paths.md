@@ -8,8 +8,7 @@ change for different reasons and on different schedules.
 
 | Path | Notes |
 |---|---|
-| **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments. Works regardless of whether the enchant is opted into the table below |
-| **Smithing table** | The same transfer/upgrade merge as the anvil, but free (no XP cost) — equipment in the base slot, book in the addition slot. See [Smithing table application](Defining-Enchantments#smithing-table-application). Disable with `smithing-table-apply: false` in `config.yml` |
+| **Anvil** | Transfer (book → item) and upgrade (level + level = level+1) only — vanilla's native merge behavior, since these are real registered enchantments. Works regardless of whether the enchant is opted into the enchanting or smithing table below |
 | **`/retaenchants give <player> <enchant> [level]`** | The admin toolkit — see [Commands](Commands) |
 
 ## Enchanting table — opt-in
@@ -30,6 +29,18 @@ Every enchant in the bundled `enchantments.yml` sets this to `true` so the examp
 playable out of the box — a custom enchant you write yourself starts opted **out**, reachable
 only through the anvil, `/retaenchants give`, and whatever `acquisition.yml` paths you configure
 for it, until you explicitly turn the table on for it too.
+
+## Smithing table — opt-in
+
+Also **off by default** for every enchant, same shape as the enchanting table above but a second
+way to *apply* a book you already have rather than a way to *obtain* one. Set
+`smithing-table-apply: true` on an enchant in `enchantments.yml` and it can be applied at a
+smithing table — equipment in the base slot, book in the addition slot — following the exact same
+`supported-tag`/`conflicts-with`/`permission` rules as the anvil, with no XP cost. See [Smithing
+table application](Defining-Enchantments#smithing-table-application) for the full mechanics,
+including the optional `smithing-table-cost-item` (in `config.yml`, global) that requires an item
+in the table's third slot to activate it at all. A global `smithing-table-apply: false` in
+`config.yml` disables the whole path regardless of any per-enchant opt-in.
 
 ## Configured per-enchant in `acquisition.yml`
 
@@ -202,6 +213,23 @@ the player to have also gotten the rare vanilla treasure roll.
 | `level` | Book level caught | `1` |
 | `biomes` | Biome names, checked against the bobber's own location. Vanilla biomes need no namespace (`RIVER` means `minecraft:river`); a custom biome added by a datapack needs its full namespaced key, e.g. `terralith:andesite_caves`. Omit/empty to match any biome at the top-level `chance`. Accepts **either** a plain list `[RIVER, SWAMP, terralith:andesite_caves]` (all listed biomes share the top-level `chance`) **or** a map of biome → chance for per-biome odds, e.g. `{RIVER: 0.05, SWAMP: 0.08, "terralith:andesite_caves": 0.1}` | any |
 | `additional-drops` | Optional list of bonus items, each rolled **independently** right after the book is awarded — a bonus catch on top of the bonus catch. Each entry: `item` (`Material` name, required), `amount` (default `1`), `chance` (0..1, default `1.0`) | none |
+
+**Optional RetaCore bridge:** if [RetaCore](https://github.com/Cruxforged/RetaCore) is installed,
+a player's RetaCore "fishing" skill level raises the odds of *every* fishing acquisition roll on
+this page — both the book itself and its `additional-drops` — by a straight percent-per-level
+multiplier, stacking with (not replacing) any fishing-rod luck enchant's own bonus. Configured in
+this plugin's own `config.yml`, not `acquisition.yml`:
+
+```yaml
+retacore-integration:
+  fishing-level-bonus-percent: 2.0   # +2% per RetaCore fishing level, e.g. level 5 = +10%
+```
+
+Entirely read-only and one-directional (RetaEnchants never writes anything into RetaCore) —
+no-ops completely if RetaCore isn't installed, same fail-soft shape as every other Cruxforged
+cross-plugin integration. See RetaCore's own `docs/API.md` for the contract, and its
+`docs/Skills.md` for what else levels up the "fishing" skill (catching fish is one path among
+several — RetaCore's own `FishingListener` grinds it too, independent of this bridge).
 
 Give the win some fanfare with an `ON_FISHING_ACQUIRE` effect on the enchant itself — any action
 works (`PARTICLE`, `PLAY_SOUND`, `MESSAGE`, a `FIREWORK`, whatever fits), same as any other

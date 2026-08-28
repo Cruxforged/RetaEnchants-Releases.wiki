@@ -41,11 +41,12 @@ than a single stat bump. Effects can also carry consequences (`cooldown-ticks`, 
 or `durability-set-percent`, `backfire-chance`), and any numeric field, including those, can be a
 math formula (`"10 + level * 5"`) instead of a flat number.
 
-Getting an enchant onto an item has eleven independent paths: the anvil, the smithing table (a
-free alternative to the anvil — see [Defining Enchantments](Defining-Enchantments#smithing-table-application))
-and `/retaenchants give` always work, the enchanting table is opt-in per enchant (off by default),
-and `acquisition.yml` adds seven more — villager trades, mob drops, shaped or shapeless crafting,
-chest loot, biome-aware fishing, piglin bartering, and mobs that spawn already wielding it.
+Getting an enchant onto an item has eleven independent paths: the anvil and `/retaenchants give`
+always work; the enchanting table and the smithing table (an XP-free alternative to the anvil —
+see [Defining Enchantments](Defining-Enchantments#smithing-table-application)) are both opt-in per
+enchant (off by default); and `acquisition.yml` adds seven more — villager trades, mob drops,
+shaped or shapeless crafting, chest loot, biome-aware fishing, piglin bartering, and mobs that
+spawn already wielding it.
 
 An enchant can also carry its own `charges` separate from the item's physical durability — a
 finite number of uses before the enchantment itself vanishes — and `/retaenchants reload`
