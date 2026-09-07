@@ -1,6 +1,6 @@
 # Example Enchantments
 
-RetaEnchants ships with **22 example enchantments** covering every mechanic the plugin supports.
+RetaEnchants ships with **23 example enchantments** covering every mechanic the plugin supports.
 They're meant to be read directly in `enchantments.yml` as a working reference while you write
 your own — every one of them is a real, functional enchant, not a stub.
 
@@ -26,6 +26,7 @@ These pair one clear idea with one or two effects — the simplest pattern to co
 | **Replenishing** | Hoe | Auto-replants whatever fully-grown crop it just broke, consuming a matching seed from the player's inventory (`ON_CROP_BREAK` + `REPLANT_CROP`) |
 | **Bountiful Harvest** | Hoe | Harvests and replants a 3x3 area of fully-grown crops around the one it broke (`HARVEST_AREA`) — conflicts with Replenishing, since it already replants the center block itself |
 | **Runic Infusion** | Sword | Right-click grants Vampiric Edge onto the item itself (`ON_INTERACT` + `APPLY_ENCHANT`) — an item that upgrades itself when used |
+| **Spawner Snatcher** | Shears | Breaking a monster spawner gives it back as a placeable item preserving its mob type (`ON_SPAWNER_BREAK` + `SILK_TOUCH_SPAWNER`) — gated behind a permission and player level, and [charge-limited](Defining-Enchantments#enchantment-charges) to 1 use, so the enchant is spent the moment it does its job |
 
 ### Soulbound, in full
 
@@ -123,6 +124,7 @@ of every path type:
 | Piercing Shot | Mob equipment (Skeletons/Strays occasionally spawn already carrying it) |
 | Guardian Angel | Chest loot (Ancient City, End City Treasure — rare enough for the deepest structures) |
 | Treasure Hunter | Piglin bartering |
+| Spawner Snatcher | Chest loot (Ancient City, Stronghold Corridor — rare enough for a late-game power spike) |
 
 ## Next
 
